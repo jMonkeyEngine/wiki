@@ -1568,10 +1568,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#controller-and-channel" class="md-nav__link">
+  <a href="#animation-composer-and-layers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Controller and Channel
+        Animation composer and layers
       
     </span>
   </a>
@@ -6113,10 +6113,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#controller-and-channel" class="md-nav__link">
+  <a href="#animation-composer-and-layers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Controller and Channel
+        Animation composer and layers
       
     </span>
   </a>
@@ -6317,15 +6317,7 @@
 <h1 id="3d-game-development-terminology">3D Game Development Terminology<a class="headerlink" href="#3d-game-development-terminology" title="Permanent link">&para;</a></h1>
 <p>Before you start, make certain you are familiar with the following concepts and terminology.</p>
 <h2 id="3d-graphics-and-audio">3D Graphics and Audio<a class="headerlink" href="#3d-graphics-and-audio" title="Permanent link">&para;</a></h2>
-<p><strong>OpenGL</strong> is the Open Graphics Library, a platform-independent specification for rendering 2D/3D computer graphics. For Java, there are two implementations of OpenGL-based renderers:</p>
-<ol>
-<li>
-<p>Lightweight Java Game Library (LWJGL).</p>
-</li>
-<li>
-<p>Java OpenGL (JOGL)</p>
-</li>
-</ol>
+<p><strong>OpenGL</strong> is a graphics API used for rendering 2D and 3D scenes. jMonkeyEngine supports native OpenGL and ANGLE, which translates OpenGL ES calls to a graphics API supported by the platform. See <a href="../../../../rendering/">Rendering and displays</a>.</p>
 <p><strong>OpenAL</strong> is the Open Audio Library, a platform-independent 3D audio API.</p>
 <h2 id="context-display-renderer">Context, Display, Renderer<a class="headerlink" href="#context-display-renderer" title="Permanent link">&para;</a></h2>
 <p>The <strong>jME Context</strong> makes settings, renderer, timer, input and event listeners, display system, accessible to a JME game.</p>
@@ -6514,8 +6506,8 @@
 <ul>
 <li><strong>UV Maps / Texture Atlas</strong></li>
 </ul>
-<p>Creating a texture for a cube is easy – but what about a character with a face and extremities? For more complex objects, you design the texture in the same ways as a flat sewing pattern: One image file contains the outline of the front, back, and side of the object, next to one another. Specific areas of the flat texture (UV coordinates) map onto certain areas of your 3D model (XYZ coordinates), hence the name UV map. Using UV Maps (also known as Texture Atlas), one model can have different textures on each side. You create one corresponding UV map for each texture.</p>
-<p>Getting the seams and mappings right is crucial: You must use a graphic tool like Blender to create UV Maps (Texture Atlas) and store the coordinates correctly. It’s worth the while to learn this, UV mapped models look a lot more professional.</p>
+<p>Creating a texture for a cube is easy – but what about a character with a face and extremities? For more complex objects, you design the texture in the same ways as a flat sewing pattern: One image file contains the outline of the front, back, and side of the object, next to one another. Specific areas of the flat texture (UV coordinates) map onto certain areas of your 3D model (XYZ coordinates), hence the name UV map. Using UV maps, one model can have different textures on each side. You create one corresponding UV map for each texture.</p>
+<p>Getting the seams and mappings right is crucial: You must use a graphic tool like Blender to create UV maps and store the coordinates correctly. It’s worth the while to learn this, UV mapped models look a lot more professional.</p>
 <ul>
 <li><strong>Albedo Maps</strong></li>
 </ul>
@@ -6526,23 +6518,14 @@
 <p>You create a Cube Map to represent your environment; Sphere Maps are also possible, but often look distorted. Basically you give the environment map a set of images showing a “360°” view of the background scene – very similar to a skybox. The renderer maps the environment on the texture of the reflective surface, which results in an acceptable “glass/mirror/water” effect. Just like a skybox, the reflection map is static, so dynamic things (such as the player walking) are not part of the reflection. (!)</p>
 <p>See also: <a href="../../../core/effect/water/">Water</a>.</p>
 <h3 id="mip-map-texture">MIP Map Texture<a class="headerlink" href="#mip-map-texture" title="Permanent link">&para;</a></h3>
-<p>MIP Map means that you provide one texture in two or three resolutions in one file (MIP = “multum” in parvo = “many” in one). Depending on how close (or far) the camera is, the engine automatically renders a more (or less) detailed texture for the object. Thus objects look detailed at close up, but also look good when viewed from far away. Good for everything, but requires more time to create and more space to store textures. If you don’t provide custom ones, the jMonkeyEngine creates basic MIP maps automatically as an optimization.</p>
+<p>A mipmap is a sequence of progressively smaller versions of a texture. The renderer can sample an appropriate level as the surface moves farther from the camera, reducing aliasing. Mipmaps may be supplied with an image or generated when the texture is loaded, depending on its settings.</p>
 <h3 id="procedural-textures">Procedural Textures<a class="headerlink" href="#procedural-textures" title="Permanent link">&para;</a></h3>
 <p>A procedural texture is generated from repeating one small image, plus some pseudo-random, gradient variations (called Perlin noise). Procedural textures look more natural than static rectangular textures, and they look less distorted on spheres. On big meshes, their repetitiveness is much less noticeable than with tiled seamless textures. Procedural textures are ideal for irregular large-area textures like grass, soil, rock, rust, and walls. You can generate procedural textures in code or use a texture-authoring tool.</p>
 <p><img src="../../../../reference-assets/tutorials/_images/concepts/neotexture-2.jpg" width="380" height="189" alt="neotexture-2.jpg" /></p>
 <p>See also: <a href="http://en.wikibooks.org/wiki/Blender_3D:_Noob_to_Pro/Every_Material_Known_to_Man">Blender: Every Material Known to Man</a></p>
 <h3 id="physically-based-rendering-textures-pbr">Physically Based Rendering Textures (PBR)<a class="headerlink" href="#physically-based-rendering-textures-pbr" title="Permanent link">&para;</a></h3>
-<blockquote>
-<p>Physically based rendering is an approach in computer graphics that seeks to render graphics in a way that more accurately models the flow of light in the real world.</p>
-</blockquote>
-<p>— Wikipedia</p>
-<p>To simplify, PBR attempts to deliver photo realistic images based off the texture of a material and how light becomes more reflective the more you view it at an angle. In other words, it’s based on real physics. Everything has a reflection but accurately representing that reflection in video graphics has been mostly done with tricks prior to the introduction of PBR. Tricks as in using different lighting images (specular maps) overlaying color images (diffuse maps) to simulate shininess.</p>
-<p>With PBR, a materials “Metalness” (conductive) or "Dielectric" (insulator) and "Roughness" or lack thereof will determine how light gets reflected. For example, metal (Metalness) is smoother than dirt (dielectric) so has a higher reflection whereas the dirt would tend to absorb the light, just as in real world conditions.</p>
-<p>The technique described above is known as the “Metalness Workflow”. Where you are deciding whether the texture is metallic or dielectric and defining the amount of roughness for the texture.</p>
-<p>There is another workflow known as the “Specular Workflow”. In the metalness workflow the albedo map is used for both diffuse color and specular color. “Specular Workflow” uses a specular color map instead. In this workflow, the albedo map is the diffuse color, the specular map is the specular color, and you have a gray scale gloss map that is the same as the roughness map. The workflow is very similar to the old techniques used for making materials.</p>
-<p>This has been a brief introduction to PBR. In reality, it requires a significant amount of learning to implement correctly. Read the three part series of articles called, Physically Based Rendering, that can be found under the “Material, light, Shadow” topic for a more in depth explanation of PBR textures. This is a must read for any serious jME developer.</p>
-<p>See also: <a href="https://www.chaosgroup.com/blog/understanding-metalness">Understanding Metalness</a>.</p>
-<p>You should also conduct many searches on the subject, especially ones related to your modeling tool of choice.</p>
+<p>PBR materials describe how a surface responds to light. In the metallic-roughness workflow, base color, metallic and roughness values control its appearance; textures can vary those properties across the surface.</p>
+<p>Metallic and roughness describe different properties: a metallic surface can be smooth or rough, as can a nonmetallic one. Lighting and the surrounding environment also have a major effect on the result. See <a href="../../../../pbr/">PBR and environment lighting</a>.</p>
 <h2 id="animation">Animation<a class="headerlink" href="#animation" title="Permanent link">&para;</a></h2>
 <p>In 3D games, Skeletal Animation is used for animated characters, but in principle the skeleton approach can be extended to any 3D mesh (for example, an opening crate’s hinge can be considered a primitive joint).</p>
 <p>Unless you animate a 3D cartoon, realism of animated characters is generally a problem: Movement can look alien-like mechanical or broken, the character appears hollow, or as if floating. Professional game designers invest a lot of effort to make characters animate in a natural way, including <a href="http://en.wikipedia.org/wiki/Motion_capture">motion capture</a>.</p>
@@ -6580,7 +6563,7 @@
   E.g. when the thigh bone moves, the leg is fully affected, the hips joints less so, and the head not at all.</p>
 </li>
 <li>
-<p>jMonkeyEngine supports hardware skinning (on the GPU, not on the CPU).</p>
+<p>jMonkeyEngine supports both hardware and software skinning.</p>
 </li>
 </ul>
 </li>
@@ -6620,8 +6603,8 @@
 <p>Inverse kinematics: “Given” the position of the character’s hand, what are the angles of all the character’s joints?</p>
 </li>
 </ul>
-<h3 id="controller-and-channel">Controller and Channel<a class="headerlink" href="#controller-and-channel" title="Permanent link">&para;</a></h3>
-<p>In the JME3 application, you register animated models to the Animation Controller. The controller object gives you access to the available animation sequences. The controller has several channels, each channel can run one animation sequence at a time. To run several sequences, you create several channels, and run them in parallel.</p>
+<h3 id="animation-composer-and-layers">Animation composer and layers<a class="headerlink" href="#animation-composer-and-layers" title="Permanent link">&para;</a></h3>
+<p>An <code>AnimComposer</code> plays named animation clips on a model. Layers can be used to organize animation playback. See <a href="../../../core/animation/animation_new/">Animation with AnimComposer</a>.</p>
 <h2 id="artificial-intelligence-ai">Artificial Intelligence (AI)<a class="headerlink" href="#artificial-intelligence-ai" title="Permanent link">&para;</a></h2>
 <p>Non-player (computer-controlled) characters (NPCs) are only fun in a game if they do not stupidly bump into walls, or blindly run into the line of fire. You want to make NPCs “aware” of their surroundings and let them make decisions based on the game state – otherwise the player can just ignore them. The most common use case is that you want to make enemies interact in a way so they offer a more interesting challenge for the player.</p>
 <p>“Smart” game elements are called artificially intelligent agents (AI agents). An AI agent can be used to implement enemy NPCs as well as trained pets; you also use them to create automatic alarm systems that lock doors and “call” the guards after the player triggers an intruder alert.</p>

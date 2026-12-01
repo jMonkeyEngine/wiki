@@ -23,7 +23,7 @@
     
     
       
-        <title>Creating a jMonkeyEngine SDK plugin - jMonkeyEngine Documentation</title>
+        <title>Develop an SDK plugin - jMonkeyEngine Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#creating-a-jmonkeyengine-sdk-plugin" class="md-skip">
+        <a href="#develop-an-sdk-plugin" class="md-skip">
           Skip to content
         </a>
       
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Creating a jMonkeyEngine SDK plugin
+              Develop an SDK plugin
             
           </span>
         </div>
@@ -5318,64 +5318,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#using-jmonkeyengine-sdk-for-development" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Using jMonkeyEngine SDK for development
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#jmonkeyengine-sdk-contributions-update-center" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        jMonkeyEngine SDK Contributions Update Center
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="jMonkeyEngine SDK Contributions Update Center">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#adding-your-plugin-to-the-repository" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Adding your plugin to the repository
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#building-wrapped-library-jar-files-on-the-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Building wrapped library jar files on the server
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -5399,134 +5341,9 @@
   
 
 
-<h1 id="creating-a-jmonkeyengine-sdk-plugin">Creating a jMonkeyEngine SDK plugin<a class="headerlink" href="#creating-a-jmonkeyengine-sdk-plugin" title="Permanent link">&para;</a></h1>
-<p>Note that the creation of a Module Suite is only necessary if you want to upload your plugin to the contribution update center.</p>
-<h2 id="using-jmonkeyengine-sdk-for-development">Using jMonkeyEngine SDK for development<a class="headerlink" href="#using-jmonkeyengine-sdk-for-development" title="Permanent link">&para;</a></h2>
-<ul>
-<li>
-<p>Install the “Netbeans Plugin Development” and “NetBeans” API Documentation plugins via Tools→Plugins</p>
-</li>
-<li>
-<p>Create a new “Module Suite” project (can be any name, this will be your local “collection” of plugins that you create)</p>
-</li>
-<li>
-<p>If no platform is listed, add one by selecting the SDK application folder</p>
-</li>
-<li>
-<p>Mac users have to right-click the jmonkeyplatform application and select “show contents” and then select the jmonkeyplatform folder under Contents/Resources/</p>
-</li>
-<li>
-<p>Open the suite, right-click the “Modules” folder and select “Add new”..</p>
-</li>
-<li>
-<p>For “Project Name” enter an all-lowercase name without spaces like <code>my-library</code></p>
-</li>
-<li>
-<p>Make sure the “Project Location” is inside the module suite folder and press “Next”</p>
-</li>
-<li>
-<p>Enter the base java package for your plugin in “Code Name Base” like <code>com.mycompany.plugins.mylibrary</code></p>
-</li>
-<li>
-<p>Enter a “Module Display Name” for your plugin like “My Library”</p>
-</li>
-<li>
-<p>Press Finish</p>
-</li>
-<li>
-<p>To use core SDK or jME3 functions, add “SDK Core” and “SDK Engine” via Module Properties→Library→Add Dependency</p>
-</li>
-<li>
-<p>Write your plugin (e.g. <a href="../">create a new editor</a> or <a href="../extension_library/">wrap a jar library</a>)</p>
-</li>
-</ul>
-<h2 id="jmonkeyengine-sdk-contributions-update-center">jMonkeyEngine SDK Contributions Update Center<a class="headerlink" href="#jmonkeyengine-sdk-contributions-update-center" title="Permanent link">&para;</a></h2>
-<p>If you want your plugin to appear in the “jMonkeyEngine SDK Contributions Update Center” so users can download, install and update it easily via the plugin manager, you can host your plugin in the contributions update center svn repository. The contributions update center is based on a googlecode project for contributed plugins which will be automatically compiled, version-labeled and added to the contributions update center like the core jMonkeyEngine SDK plugins.</p>
-<p>Effectively its one large module suite with multiple modules which each represent one plugin, extension library.</p>
-<h3 id="adding-your-plugin-to-the-repository">Adding your plugin to the repository<a class="headerlink" href="#adding-your-plugin-to-the-repository" title="Permanent link">&para;</a></h3>
-<p>To add your plugin to the repository, do the following:</p>
-<ul>
-<li>
-<p>Make sure the plugin is part of a “Module Suite” and that its located in the folder of the suite (this saves you from problems with the svn and local version not being configured the same)</p>
-</li>
-<li>
-<p>In Module Properties→Sources</p>
-</li>
-<li>
-<p>Set the “Source Level” to 1.5 if possible (jMonkeyEngine SDK is compatible to Java 1.5)</p>
-</li>
-<li>
-<p>In Module Properties→API Versioning</p>
-</li>
-<li>
-<p>Set a specification version for your plugin (like 0.8.1)</p>
-</li>
-<li>
-<p>Set the “implementation version” to “0” and select “append implementation versions automatically”</p>
-</li>
-<li>
-<p>In Module Properties→Display</p>
-</li>
-<li>
-<p>Enter a purposeful description of your plugin and one of the following categories:</p>
-<ul>
-<li>
-<p>For a library plugin: jME3 - Library</p>
-</li>
-<li>
-<p>For a SDK plugin: jME3 - SDK Plugin</p>
-</li>
-<li>
-<p>For a model loader plugin: jME3 - Loader</p>
-</li>
-</ul>
-</li>
-<li>
-<p>In Module Properties→Build→Packaging</p>
-</li>
-<li>
-<p>Add your name</p>
-</li>
-<li>
-<p>Add a link to your forum post / home page relating to the plugin</p>
-</li>
-<li>
-<p>Add a license, you can use <code>../license-jme.txt</code> to insert the default jME BSD license or use a text file you store in the project folder</p>
-</li>
-<li>
-<p>Ask the managers or developers for access to the gc project</p>
-</li>
-<li>
-<p>Commit <strong>only the module project</strong> to trunk:</p>
-</li>
-<li>
-<p>Right click the Module Project and select Versioning → Import into Subversion Repository</p>
-</li>
-<li>
-<p>Enter your googlecode username and commit password (different than login pass, you can find your password <a href="https://code.google.com/hosting/settings">here</a>!) and press “Next”</p>
-</li>
-<li>
-<p>Check that the “Repository Folder” is <code>trunk/mypluginfolder</code> and enter an import message</p>
-</li>
-<li>
-<p>Press “Finish”</p>
-</li>
-</ul>
-<p>And that’s it, from now on each time you commit changes to your module it will be built and added to the contributions center automatically and the version number will be extended by the svn revision number (e.g. 0.8.1.1234)</p>
-<h3 id="building-wrapped-library-jar-files-on-the-server">Building wrapped library jar files on the server<a class="headerlink" href="#building-wrapped-library-jar-files-on-the-server" title="Permanent link">&para;</a></h3>
-<p>You can just build your library locally and update and commit the jar file and javadoc/sources zip files to the <code>release/libs</code> folder of your plugin in the contrib repo. The users plugins will automatically be updated with the new jar files. You can however also build the library project on the server.</p>
-<p>As normally only the module project is being built on the server, any projects that create the actual jar files for library plugins (normal projects from the SDK/NetBeans) have to be built from the module build file. To do that simply add the following ant targets to the module build file (adapt to your project file and folder names):</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&lt;target</span><span class="w"> </span><span class="na">name=</span><span class="s">"init"</span><span class="w"> </span><span class="na">depends=</span><span class="s">"basic-init,files-init,build-init,-javac-init,-build-subproject"</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;target</span><span class="w"> </span><span class="na">name=</span><span class="s">"-build-subproject"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;ant</span><span class="w"> </span><span class="na">dir=</span><span class="s">"./AI"</span><span class="w"> </span><span class="na">inheritall=</span><span class="s">"false"</span><span class="w"> </span><span class="na">inheritrefs=</span><span class="s">"false"</span><span class="w"> </span><span class="na">target=</span><span class="s">"clean"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;ant</span><span class="w"> </span><span class="na">dir=</span><span class="s">"./AI"</span><span class="w"> </span><span class="na">inheritall=</span><span class="s">"false"</span><span class="w"> </span><span class="na">inheritrefs=</span><span class="s">"false"</span><span class="w"> </span><span class="na">target=</span><span class="s">"jar"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;ant</span><span class="w"> </span><span class="na">dir=</span><span class="s">"./AI"</span><span class="w"> </span><span class="na">inheritall=</span><span class="s">"false"</span><span class="w"> </span><span class="na">inheritrefs=</span><span class="s">"false"</span><span class="w"> </span><span class="na">target=</span><span class="s">"javadoc"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;zip</span><span class="w"> </span><span class="na">basedir=</span><span class="s">"./AI/dist/javadoc"</span><span class="w"> </span><span class="na">file=</span><span class="s">"release/libs/jME3-ai-javadoc.zip"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;zip</span><span class="w"> </span><span class="na">basedir=</span><span class="s">"./AI/src"</span><span class="w"> </span><span class="na">file=</span><span class="s">"release/libs/jME3-ai-sources.zip"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;copy</span><span class="w"> </span><span class="na">file=</span><span class="s">"./AI/dist/jME3-ai.jar"</span><span class="w"> </span><span class="na">todir=</span><span class="s">"release/libs"</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/target&gt;</span>
-</code></pre></div>
-<p><strong>Note that for the module version number to increase automatically on a commit to the library project, the library project has to be a subfolder of the main module project.</strong></p>
+<h1 id="develop-an-sdk-plugin">Develop an SDK plugin<a class="headerlink" href="#develop-an-sdk-plugin" title="Permanent link">&para;</a></h1>
+<p>The jMonkeyEngine SDK is a separate project based on the NetBeans Platform. To develop or contribute an SDK plugin, consult the <a href="https://github.com/jMonkeyEngine/sdk">SDK repository</a> for its current source, build requirements and contribution instructions. Match your plugin's Java and NetBeans versions to the SDK version you target.</p>
+<p>For game development, use the <a href="../../../../getting-started/">Initializer</a> to create a project. The <a href="../../sdk/">SDK overview</a> describes the optional editor tools.</p>
 
 
 

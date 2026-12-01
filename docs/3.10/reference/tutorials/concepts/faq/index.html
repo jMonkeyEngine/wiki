@@ -1126,10 +1126,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-is-javalanglinkageerror-version-mismatch" class="md-nav__link">
+  <a href="#what-is-a-native-library-version-mismatch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is java.lang.LinkageError: Version mismatch?
+        What is a native library version mismatch?
       
     </span>
   </a>
@@ -6314,10 +6314,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-is-javalanglinkageerror-version-mismatch" class="md-nav__link">
+  <a href="#what-is-a-native-library-version-mismatch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is java.lang.LinkageError: Version mismatch?
+        What is a native library version mismatch?
       
     </span>
   </a>
@@ -7099,7 +7099,7 @@
 <h1 id="frequently-asked-questions">Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Permanent link">&para;</a></h1>
 <h2 id="i-want-to-create-and-configure-a-jme3-application">I want to create and configure a jME3 Application<a class="headerlink" href="#i-want-to-create-and-configure-a-jme3-application" title="Permanent link">&para;</a></h2>
 <h3 id="how-do-i-start-writing-a-preconfigured-jme-game">How do I start writing a preconfigured jME game?<a class="headerlink" href="#how-do-i-start-writing-a-preconfigured-jme-game" title="Permanent link">&para;</a></h3>
-<p>Write a Java class that extends <a href="https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-core/src/main/java/com/jme3/app/SimpleApplication.java">com.jme3.app.SimpleApplication</a>.</p>
+<p>Create a project with the <a href="../../../../getting-started/">Initializer</a>, then write a Java class that extends <a href="https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-core/src/main/java/com/jme3/app/SimpleApplication.java">com.jme3.app.SimpleApplication</a>.</p>
 <p><strong>Learn more:</strong></p>
 <ul>
 <li>
@@ -7152,22 +7152,8 @@
 <ul>
 <li><a href="../../../core/asset/asset_manager/">Asset Manager</a></li>
 </ul>
-<h3 id="what-is-javalanglinkageerror-version-mismatch">What is java.lang.LinkageError: Version mismatch?<a class="headerlink" href="#what-is-javalanglinkageerror-version-mismatch" title="Permanent link">&para;</a></h3>
-<p>This rare exception shows a message similar to the following: <code>Exception in thread "LWJGL" Renderer Thread java.lang.LinkageError: Version mismatch: jar version is (number), native library version is (another number)</code>. jME3 needs native libraries (.dll, .jnilib, lib*.so files) to run LWJGL and jBullet. The correct versions of these libraries are included when you install the SDK or download the binaries. However there are circumstances where jME3 cannot determine which copy of the native library it should use:</p>
-<p>Possible Causes</p>
-<ul>
-<li>
-<p>If you install another application that needs a different version of a native library, and this app globally installs its version over jME3’s.</p>
-</li>
-<li>
-<p>If an old copy of a native library is in your project directory, your home directory, or Java library path, or in the classpath.</p>
-</li>
-<li>
-<p>If you permanently linked an old copy in your IDE’s settings.</p>
-</li>
-</ul>
-<p>Java then assumes you prefer these native libraries over the bundled ones, and your jME3 application ends up running with the wrong version.</p>
-<p>To fix this, search for .dll (Windows), .jnilib (Mac), and .so (Linux) files for jBullet and LWJGL on your harddrive and in your path and IDE settings, and verify they don’t interfere. (If you have other jME versions installed and linked somehow, the outdated natives may also be in a lwjgl.jar or jbullet.jar file!)</p>
+<h3 id="what-is-a-native-library-version-mismatch">What is a native library version mismatch?<a class="headerlink" href="#what-is-a-native-library-version-mismatch" title="Permanent link">&para;</a></h3>
+<p>A native library version mismatch can occur when the Java dependencies and the native libraries loaded at runtime come from incompatible versions. Check your project's dependency versions and any explicitly configured native library paths, then rebuild and test the packaged application.</p>
 <h2 id="i-want-to-load-my-scene">I want to load my scene<a class="headerlink" href="#i-want-to-load-my-scene" title="Permanent link">&para;</a></h2>
 <h3 id="how-do-i-make-objects-appear-disappear-in-the-3d-scene">How do I make objects appear / disappear in the 3D scene?<a class="headerlink" href="#how-do-i-make-objects-appear-disappear-in-the-3d-scene" title="Permanent link">&para;</a></h3>
 <p>To make a spatial appear in the scene, you attach it to the rootNode (or to a node that is attached to the rootnode). To remove a spatial, you detach it from its parent node.</p>
@@ -7536,7 +7522,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <p><a href="../../beginner/hello_animation/">Hello Animation</a></p>
 </li>
 <li>
-<p><a href="../../../core/anim/animation/">Animation</a></p>
+<p><a href="../../../core/animation/animation_new/">Animation</a></p>
 </li>
 <li>
 <p><a href="../../../../gltf/">Blender and glTF</a></p>
@@ -7547,7 +7533,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <li><a href="https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-examples/src/main/java/jme3test/model/anim">animation</a></li>
 </ul>
 <h3 id="how-do-i-keep-players-from-falling-through-walls-and-floors">How do I keep players from falling through walls and floors?<a class="headerlink" href="#how-do-i-keep-players-from-falling-through-walls-and-floors" title="Permanent link">&para;</a></h3>
-<p>Use collision detection. The most common solution is to use jme’s physics integration, jBullet.</p>
+<p>Use collision detection or a physics module to prevent objects from passing through the environment. See <a href="../../../../physics/">Choosing a physics module</a> for available options.</p>
 <p><strong>Learn more:</strong></p>
 <ul>
 <li>
@@ -7557,7 +7543,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <p><a href="../../../physics/physics/">Physics</a></p>
 </li>
 <li>
-<p><a href="https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/common/java/com/jme3/bullet">com.jme3.bullet.</a></p>
+<p><a href="../../../physics/physics/">Bullet physics</a></p>
 </li>
 <li>
 <p>CapsuleCollisionShape versus CompoundCollisionShape, CharacterControl versus RigidBodyControl.</p>
@@ -7577,10 +7563,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <p><a href="https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-core/src/main/java/com/jme3/bounding">com.jme3.bounding.</a></p>
 </li>
 <li>
-<p><a href="https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/main/java/com/jme3/bullet/collision">com.jme3.bullet.collisions</a></p>
-</li>
-<li>
-<p><a href="https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-bullet/src/common/java/com/jme3/bullet/control/RigidBodyControl.java">com.jme3.bullet.control.RigidBodyControl.java</a></p>
+<p><a href="../../../physics/collision/physics_listeners/">Collision detection</a></p>
 </li>
 </ul>
 <p><strong>Code sample:</strong></p>
@@ -7597,7 +7580,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <div class="highlight"><pre><span></span><code><span class="n">bulletAppState</span><span class="p">.</span><span class="na">setDebugEnabled</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
 </code></pre></div>
 <h3 id="how-do-i-make-a-walking-character">How do I make a walking character?<a class="headerlink" href="#how-do-i-make-a-walking-character" title="Permanent link">&para;</a></h3>
-<p>You can use jBullet’s CharacterControl that locks a physical object upright, so it does not tip over when moving/walking (as tall physical objects are typically wanted to).</p>
+<p>A Bullet physics module provides character controls that keep a character upright while it moves and interacts with the environment.</p>
 <p><strong>Learn more:</strong></p>
 <ul>
 <li><a href="../../../physics/control/walking_character/#bettercharactercontrol">BetterCharacterControl</a></li>
@@ -7619,7 +7602,7 @@ You create 3-D models in a 3-D mesh editor, for example Blender, and export it i
 <p><a href="../../../physics/control/vehicles/">Vehicles</a></p>
 </li>
 <li>
-<p><a href="https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/common/java/com/jme3/bullet/control/">com.jme3.bullet.control.VehicleControl</a></p>
+<p><a href="../../../../physics/">Choosing a physics module</a></p>
 </li>
 </ul>
 <p><strong>Code Sample:</strong></p>
@@ -7814,7 +7797,7 @@ setDisplayStatView(false); // to hide the statistics
 </ul>
 <h2 id="i-want-to-access-to-back-end-properties">I want to access to back-end properties<a class="headerlink" href="#i-want-to-access-to-back-end-properties" title="Permanent link">&para;</a></h2>
 <h3 id="how-do-i-read-out-graphic-card-capabilities">How do I read out graphic card capabilities?<a class="headerlink" href="#how-do-i-read-out-graphic-card-capabilities" title="Permanent link">&para;</a></h3>
-<p>If your game is heavily using features that older cards do not support, you can <a href="../../how-to/java/read_graphic_card_capabilites/">Read Graphic Card Capabilities</a> in the beginning before starting the app, and then decide how to proceed.</p>
+<p>If your game is heavily using features that older cards do not support, you can <a href="../../how-to/java/read_graphic_card_capabilites/">read graphics capabilities</a> after the renderer initializes and choose a suitable fallback.</p>
 <div class="highlight"><pre><span></span><code><span class="n">Collection</span><span class="o">&lt;</span><span class="n">com</span><span class="p">.</span><span class="na">jme3</span><span class="p">.</span><span class="na">renderer</span><span class="p">.</span><span class="na">Caps</span><span class="o">&gt;</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">renderer</span><span class="p">.</span><span class="na">getCaps</span><span class="p">();</span>
 <span class="n">Logger</span><span class="p">.</span><span class="na">getLogger</span><span class="p">(</span><span class="n">HelloJME3</span><span class="p">.</span><span class="na">class</span><span class="p">.</span><span class="na">getName</span><span class="p">()).</span><span class="na">log</span><span class="p">(</span><span class="n">Level</span><span class="p">.</span><span class="na">INFO</span><span class="p">,</span><span class="w"> </span><span class="s">"Capabilities: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">caps</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 </code></pre></div>
@@ -7827,7 +7810,7 @@ setDisplayStatView(false); // to hide the statistics
 </code></pre></div>
 <p>Batching means that all Geometries with the same Material are combined into one mesh. This optimization only has an effect if you use only few (roughly up to 32) Materials total. The pay-off is that batching takes extra time when the game is initialized.</p>
 <h3 id="how-do-i-prevent-users-from-unzipping-my-jar">How do I prevent users from unzipping my JAR?<a class="headerlink" href="#how-do-i-prevent-users-from-unzipping-my-jar" title="Permanent link">&para;</a></h3>
-<p>Add an <a href="https://github.com/Guardsquare/proguard">obfuscator to the Ant script</a>. The SDK comes with a basic obfuscation script that you can enable in the project settings.</p>
+<p>A JAR is an archive, so players can inspect its contents. Obfuscation can make code harder to read, but cannot keep assets or secrets hidden from someone running the game. Keep secrets on a trusted server.</p>
 <h2 id="i-want-to-do-maths">I want to do maths<a class="headerlink" href="#i-want-to-do-maths" title="Permanent link">&para;</a></h2>
 <h3 id="what-does-addlocal-multlocal-etc-mean">What does addLocal() / multLocal() etc mean?<a class="headerlink" href="#what-does-addlocal-multlocal-etc-mean" title="Permanent link">&para;</a></h3>
 <p>Many maths functions (mult(), add(), subtract(), etc) come as local and a non-local variant (multLocal(), addLocal(), subtractLocal(), etc).</p>

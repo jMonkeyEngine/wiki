@@ -23,7 +23,7 @@
     
     
       
-        <title>loading_screen - jMonkeyEngine Documentation</title>
+        <title>Nifty loading screen - jMonkeyEngine Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#loading_screen" class="md-skip">
+        <a href="#nifty-loading-screen" class="md-skip">
           Skip to content
         </a>
       
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              loading_screen
+              Nifty loading screen
             
           </span>
         </div>
@@ -5376,10 +5376,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#using-multithreading" class="md-nav__link">
+  <a href="#loading-work-in-the-background" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using multithreading
+        Loading work in the background
       
     </span>
   </a>
@@ -5416,13 +5416,12 @@
   
 
 
-<h1 id="loading_screen">loading_screen<a class="headerlink" href="#loading_screen" title="Permanent link">&para;</a></h1>
+<h1 id="nifty-loading-screen">Nifty loading screen<a class="headerlink" href="#nifty-loading-screen" title="Permanent link">&para;</a></h1>
 <h2 id="nifty-loading-screen-progress-bar">Nifty Loading Screen (Progress Bar)<a class="headerlink" href="#nifty-loading-screen-progress-bar" title="Permanent link">&para;</a></h2>
 <p>This example will use the existing hello terrain as an example. It will require these 2 images inside Assets/Interface/ (save them as border.png and inner.png respectively).</p>
 <p><img src="../../../../reference-assets/core/_images/gui/inner1.png" alt="inner1.png" /></p>
 <p><img src="../../../../reference-assets/core/_images/gui/border1.png" alt="border1.png" /></p>
-<p>You need to add the jme3-niftygui and <a href="../../../sdk/sample_code/">jme3-test-data</a> libraries.</p>
-<p>You will need to set your projects source to JDK 8.</p>
+<p>Add the <code>jme3-niftygui</code> and <code>jme3-testdata</code> modules for this example. Put the images and XML in your project's asset directory.</p>
 <p>This is the progress bar at 90%:</p>
 <p><img src="../../../../reference-assets/core/_images/gui/loadingscreen.png" alt="loadingscreen.png" /></p>
 <p>nifty_loading.xml</p>
@@ -5723,254 +5722,9 @@
 <p class="admonition-title">Note</p>
 <p>Try and add all controls near the end, as their update loops may begin executing.</p>
 </div>
-<h3 id="using-multithreading">Using multithreading<a class="headerlink" href="#using-multithreading" title="Permanent link">&para;</a></h3>
-<p>For more info on multithreading: <a href="../../app/multithreading/">The jME3 Threading Model</a></p>
-<p>Make sure to change the XML file to point the controller to TestLoadingScreen*1*.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">jme3test</span><span class="p">;</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.SimpleApplication</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.material.Material</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.niftygui.NiftyJmeDisplay</span><span class="p">;</span>
-<span class="kn">import static</span><span class="w"> </span><span class="nn">com.jme3.niftygui.NiftyJmeDisplay.newNiftyJmeDisplay</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.renderer.Camera</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.terrain.geomipmap.TerrainLodControl</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.terrain.geomipmap.TerrainQuad</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.terrain.heightmap.AbstractHeightMap</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.terrain.heightmap.ImageBasedHeightMap</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.texture.Texture</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.texture.Texture.WrapMode</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.Nifty</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.controls.Controller</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.controls.Parameters</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.elements.Element</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.elements.render.TextRenderer</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.input.NiftyInputEvent</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.screen.Screen</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.screen.ScreenController</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.tools.SizeValue</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.Callable</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.ExecutorService</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.Executors</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.Future</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.ScheduledExecutorService</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.TimeUnit</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.logging.Level</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.logging.Logger</span><span class="p">;</span>
-
-<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TestLoadingScreen1</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">SimpleApplication</span><span class="w"> </span><span class="kd">implements</span>
-<span class="w">        </span><span class="n">ScreenController</span><span class="p">,</span><span class="w"> </span><span class="n">Controller</span><span class="w"> </span><span class="p">{</span>
-
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">NiftyJmeDisplay</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Element</span><span class="w"> </span><span class="n">progressBarElement</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">TerrainQuad</span><span class="w"> </span><span class="n">terrain</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Material</span><span class="w"> </span><span class="n">mat_terrain</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">ScheduledExecutorService</span><span class="w"> </span><span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Executors</span><span class="p">.</span><span class="na">newScheduledThreadPool</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Future</span><span class="w"> </span><span class="n">loadFuture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">TextRenderer</span><span class="w"> </span><span class="n">textRenderer</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Logger</span><span class="w"> </span><span class="n">LOG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Logger</span><span class="p">.</span><span class="na">getLogger</span><span class="p">(</span><span class="n">TestLoadingScreen1</span><span class="p">.</span><span class="na">class</span><span class="p">.</span>
-<span class="w">            </span><span class="nf">getName</span><span class="p">());</span>
-
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">TestLoadingScreen1</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TestLoadingScreen1</span><span class="p">();</span>
-<span class="w">        </span><span class="n">app</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">simpleInitApp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">flyCam</span><span class="p">.</span><span class="na">setEnabled</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
-<span class="w">        </span><span class="n">niftyDisplay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newNiftyJmeDisplay</span><span class="p">(</span><span class="n">assetManager</span><span class="p">,</span>
-<span class="w">                </span><span class="n">inputManager</span><span class="p">,</span>
-<span class="w">                </span><span class="n">audioRenderer</span><span class="p">,</span>
-<span class="w">                </span><span class="n">guiViewPort</span><span class="p">);</span>
-<span class="w">        </span><span class="n">nifty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="p">.</span><span class="na">getNifty</span><span class="p">();</span>
-
-<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">fromXml</span><span class="p">(</span><span class="s">"Interface/nifty_loading.xml"</span><span class="p">,</span><span class="w"> </span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
-
-<span class="w">        </span><span class="n">guiViewPort</span><span class="p">.</span><span class="na">addProcessor</span><span class="p">(</span><span class="n">niftyDisplay</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">simpleUpdate</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">tpf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">load</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">loadFuture</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="c1">//if we have not started loading, submit Callable to executor</span>
-<span class="w">                </span><span class="n">loadFuture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exec</span><span class="p">.</span><span class="na">submit</span><span class="p">(</span><span class="n">loadingCallable</span><span class="p">);</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">            </span><span class="c1">//check if the execution on the other thread is done</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">loadFuture</span><span class="p">.</span><span class="na">isDone</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="c1">//these calls have to be done on the update loop thread,</span>
-<span class="w">                </span><span class="c1">//especially attaching the terrain to the rootNode</span>
-<span class="w">                </span><span class="c1">//after it is attached, it's managed by the update loop thread</span>
-<span class="w">                </span><span class="c1">// and may not be modified from any other thread anymore!</span>
-<span class="w">                </span><span class="n">nifty</span><span class="p">.</span><span class="na">gotoScreen</span><span class="p">(</span><span class="s">"end"</span><span class="p">);</span>
-<span class="w">                </span><span class="n">nifty</span><span class="p">.</span><span class="na">exit</span><span class="p">();</span>
-<span class="w">                </span><span class="n">guiViewPort</span><span class="p">.</span><span class="na">removeProcessor</span><span class="p">(</span><span class="n">niftyDisplay</span><span class="p">);</span>
-<span class="w">                </span><span class="n">flyCam</span><span class="p">.</span><span class="na">setEnabled</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
-<span class="w">                </span><span class="n">flyCam</span><span class="p">.</span><span class="na">setMoveSpeed</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
-<span class="w">                </span><span class="n">rootNode</span><span class="p">.</span><span class="na">attachChild</span><span class="p">(</span><span class="n">terrain</span><span class="p">);</span>
-<span class="w">                </span><span class="n">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="c1">//This is the callable that contains the code that is run on the other</span>
-<span class="w">    </span><span class="c1">//thread.</span>
-<span class="w">    </span><span class="c1">//Since the assetmanager is threadsafe, it can be used to load data from</span>
-<span class="w">    </span><span class="c1">//any thread.</span>
-<span class="w">    </span><span class="c1">//We do *not* attach the objects to the rootNode here!</span>
-<span class="w">    </span><span class="n">Callable</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">loadingCallable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Callable</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-
-<span class="w">        </span><span class="nd">@Override</span>
-<span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="n">Void</span><span class="w"> </span><span class="nf">call</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-
-<span class="w">            </span><span class="n">Element</span><span class="w"> </span><span class="n">element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nifty</span><span class="p">.</span><span class="na">getScreen</span><span class="p">(</span><span class="s">"loadlevel"</span><span class="p">).</span><span class="na">findElementById</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"loadingtext"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">textRenderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="na">getRenderer</span><span class="p">(</span><span class="n">TextRenderer</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">mat_terrain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Material</span><span class="p">(</span><span class="n">assetManager</span><span class="p">,</span>
-<span class="w">                    </span><span class="s">"Common/MatDefs/Terrain/Terrain.j3md"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setTexture</span><span class="p">(</span><span class="s">"Alpha"</span><span class="p">,</span><span class="w"> </span><span class="n">assetManager</span><span class="p">.</span><span class="na">loadTexture</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"Textures/Terrain/splat/alphamap.png"</span><span class="p">));</span>
-<span class="w">            </span><span class="c1">//setProgress is thread safe (see below)</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.2f</span><span class="p">,</span><span class="w"> </span><span class="s">"Loading grass"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">Texture</span><span class="w"> </span><span class="n">grass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assetManager</span><span class="p">.</span><span class="na">loadTexture</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"Textures/Terrain/splat/grass.jpg"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">grass</span><span class="p">.</span><span class="na">setWrap</span><span class="p">(</span><span class="n">WrapMode</span><span class="p">.</span><span class="na">Repeat</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setTexture</span><span class="p">(</span><span class="s">"Tex1"</span><span class="p">,</span><span class="w"> </span><span class="n">grass</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setFloat</span><span class="p">(</span><span class="s">"Tex1Scale"</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="n">f</span><span class="p">);</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.4f</span><span class="p">,</span><span class="w"> </span><span class="s">"Loading dirt"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">Texture</span><span class="w"> </span><span class="n">dirt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assetManager</span><span class="p">.</span><span class="na">loadTexture</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"Textures/Terrain/splat/dirt.jpg"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">dirt</span><span class="p">.</span><span class="na">setWrap</span><span class="p">(</span><span class="n">WrapMode</span><span class="p">.</span><span class="na">Repeat</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setTexture</span><span class="p">(</span><span class="s">"Tex2"</span><span class="p">,</span><span class="w"> </span><span class="n">dirt</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setFloat</span><span class="p">(</span><span class="s">"Tex2Scale"</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="n">f</span><span class="p">);</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="s">"Loading rocks"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">Texture</span><span class="w"> </span><span class="n">rock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assetManager</span><span class="p">.</span><span class="na">loadTexture</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"Textures/Terrain/splat/road.jpg"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">rock</span><span class="p">.</span><span class="na">setWrap</span><span class="p">(</span><span class="n">WrapMode</span><span class="p">.</span><span class="na">Repeat</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setTexture</span><span class="p">(</span><span class="s">"Tex3"</span><span class="p">,</span><span class="w"> </span><span class="n">rock</span><span class="p">);</span>
-<span class="w">            </span><span class="n">mat_terrain</span><span class="p">.</span><span class="na">setFloat</span><span class="p">(</span><span class="s">"Tex3Scale"</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="n">f</span><span class="p">);</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.6f</span><span class="p">,</span><span class="w"> </span><span class="s">"Creating terrain"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">AbstractHeightMap</span><span class="w"> </span><span class="n">heightmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<span class="w">            </span><span class="n">Texture</span><span class="w"> </span><span class="n">heightMapImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assetManager</span><span class="p">.</span><span class="na">loadTexture</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">"Textures/Terrain/splat/mountains512.png"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">heightmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ImageBasedHeightMap</span><span class="p">(</span><span class="n">heightMapImage</span><span class="p">.</span><span class="na">getImage</span><span class="p">());</span>
-
-<span class="w">            </span><span class="n">heightmap</span><span class="p">.</span><span class="na">load</span><span class="p">();</span>
-<span class="w">            </span><span class="n">terrain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TerrainQuad</span><span class="p">(</span><span class="s">"my terrain"</span><span class="p">,</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span><span class="w"> </span><span class="mi">513</span><span class="p">,</span><span class="w"> </span><span class="n">heightmap</span><span class="p">.</span>
-<span class="w">                    </span><span class="nf">getHeightMap</span><span class="p">());</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.8f</span><span class="p">,</span><span class="w"> </span><span class="s">"Positioning terrain"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">terrain</span><span class="p">.</span><span class="na">setMaterial</span><span class="p">(</span><span class="n">mat_terrain</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">terrain</span><span class="p">.</span><span class="na">setLocalTranslation</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">            </span><span class="n">terrain</span><span class="p">.</span><span class="na">setLocalScale</span><span class="p">(</span><span class="mf">2f</span><span class="p">,</span><span class="w"> </span><span class="mf">1f</span><span class="p">,</span><span class="w"> </span><span class="mf">2f</span><span class="p">);</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">0.9f</span><span class="p">,</span><span class="w"> </span><span class="s">"Loading cameras"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Camera</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cameras</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
-<span class="w">            </span><span class="n">cameras</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">getCamera</span><span class="p">());</span>
-<span class="w">            </span><span class="n">TerrainLodControl</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TerrainLodControl</span><span class="p">(</span><span class="n">terrain</span><span class="p">,</span><span class="w"> </span><span class="n">cameras</span><span class="p">);</span>
-<span class="w">            </span><span class="n">terrain</span><span class="p">.</span><span class="na">addControl</span><span class="p">(</span><span class="n">control</span><span class="p">);</span>
-<span class="w">            </span><span class="n">setProgress</span><span class="p">(</span><span class="mf">1f</span><span class="p">,</span><span class="w"> </span><span class="s">"Loading complete"</span><span class="p">);</span>
-
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">};</span>
-
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setProgress</span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">loadingText</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">//Since this method is called from another thread, we enqueue the</span>
-<span class="w">        </span><span class="c1">//changes to the progressbar to the update loop thread.</span>
-<span class="w">        </span><span class="n">enqueue</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MIN_WIDTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
-<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">pixelWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">MIN_WIDTH</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">progressBarElement</span><span class="p">.</span><span class="na">getParent</span><span class="p">().</span>
-<span class="w">                    </span><span class="n">getWidth</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">MIN_WIDTH</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">progress</span><span class="p">);</span>
-<span class="w">            </span><span class="n">progressBarElement</span><span class="p">.</span><span class="na">setConstraintWidth</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SizeValue</span><span class="p">(</span><span class="n">pixelWidth</span>
-<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="s">"px"</span><span class="p">));</span>
-<span class="w">            </span><span class="n">progressBarElement</span><span class="p">.</span><span class="na">getParent</span><span class="p">().</span><span class="na">layoutElements</span><span class="p">();</span>
-
-<span class="w">            </span><span class="n">textRenderer</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="n">loadingText</span><span class="p">);</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<span class="w">        </span><span class="p">});</span>
-
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">showLoadingMenu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">gotoScreen</span><span class="p">(</span><span class="s">"loadlevel"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onStartScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onEndScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="p">,</span><span class="w"> </span><span class="n">Screen</span><span class="w"> </span><span class="n">screen</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">progressBarElement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nifty</span><span class="p">.</span><span class="na">getScreen</span><span class="p">(</span><span class="s">"loadlevel"</span><span class="p">).</span><span class="na">findElementById</span><span class="p">(</span>
-<span class="w">                </span><span class="s">"progressbar"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">// methods for Controller</span>
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">inputEvent</span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">NiftyInputEvent</span><span class="w"> </span><span class="n">inputEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onFocus</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">getFocus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">destroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">super</span><span class="p">.</span><span class="na">destroy</span><span class="p">();</span>
-<span class="w">        </span><span class="n">shutdownAndAwaitTermination</span><span class="p">(</span><span class="n">exec</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//standard shutdown process for executor</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">shutdownAndAwaitTermination</span><span class="p">(</span><span class="n">ExecutorService</span><span class="w"> </span><span class="n">pool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">pool</span><span class="p">.</span><span class="na">shutdown</span><span class="p">();</span><span class="w"> </span><span class="c1">// Disable new tasks from being submitted</span>
-<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">// Wait a while for existing tasks to terminate</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">pool</span><span class="p">.</span><span class="na">awaitTermination</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">pool</span><span class="p">.</span><span class="na">shutdownNow</span><span class="p">();</span><span class="w"> </span><span class="c1">// Cancel currently executing tasks</span>
-<span class="w">                </span><span class="c1">// Wait a while for tasks to respond to being cancelled</span>
-<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">pool</span><span class="p">.</span><span class="na">awaitTermination</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">LOG</span><span class="p">.</span><span class="na">log</span><span class="p">(</span><span class="n">Level</span><span class="p">.</span><span class="na">SEVERE</span><span class="p">,</span><span class="w"> </span><span class="s">"Pool did not terminate {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">pool</span><span class="p">);</span>
-<span class="w">                </span><span class="p">}</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">ie</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">// (Re-)Cancel if current thread also interrupted</span>
-<span class="w">            </span><span class="n">pool</span><span class="p">.</span><span class="na">shutdownNow</span><span class="p">();</span>
-<span class="w">            </span><span class="c1">// Preserve interrupt status</span>
-<span class="w">            </span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">interrupt</span><span class="p">();</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="p">,</span><span class="w"> </span><span class="n">Screen</span><span class="w"> </span><span class="n">screen</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="w"> </span><span class="n">elmnt</span><span class="p">,</span>
-<span class="w">            </span><span class="n">Parameters</span><span class="w"> </span><span class="n">prmtrs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">progressBarElement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">elmnt</span><span class="p">.</span><span class="na">findElementById</span><span class="p">(</span><span class="s">"progressbar"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="n">Parameters</span><span class="w"> </span><span class="n">prmtrs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="p">}</span>
-</code></pre></div>
+<h3 id="loading-work-in-the-background">Loading work in the background<a class="headerlink" href="#loading-work-in-the-background" title="Permanent link">&para;</a></h3>
+<p>For longer operations, run suitable loading work on a worker thread and report progress to the application thread. Use <code>Application.enqueue()</code> for changes to Nifty, the live scene graph and other state owned by the application thread. Avoid updating UI elements directly from the worker.</p>
+<p>Create and shut down the executor as part of your application's lifecycle, and handle loading failures as well as successful completion. See <a href="../../app/multithreading/">Multithreading</a> for the threading model and examples.</p>
 
 
 

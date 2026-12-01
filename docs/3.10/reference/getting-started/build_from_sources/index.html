@@ -23,7 +23,7 @@
     
     
       
-        <title>Building jMonkeyEngine 3 from the Sources - jMonkeyEngine Documentation</title>
+        <title>Build the engine from source - jMonkeyEngine Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#building-jmonkeyengine-3-from-the-sources" class="md-skip">
+        <a href="#build-the-engine-from-source" class="md-skip">
           Skip to content
         </a>
       
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Building jMonkeyEngine 3 from the Sources
+              Build the engine from source
             
           </span>
         </div>
@@ -5318,47 +5318,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#foreword" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Foreword
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#build-jmonkeyengine-from-github-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build jMonkeyEngine from Github source.
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#using-the-built-engine-in-your-game" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Using the built engine in your game
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -5382,98 +5341,14 @@
   
 
 
-<h1 id="building-jmonkeyengine-3-from-the-sources">Building jMonkeyEngine 3 from the Sources<a class="headerlink" href="#building-jmonkeyengine-3-from-the-sources" title="Permanent link">&para;</a></h1>
-<h2 id="foreword">Foreword<a class="headerlink" href="#foreword" title="Permanent link">&para;</a></h2>
-<p>Please understand that this tutorial gives you access to the latest development release of the engine. Whilst many developers use this release to work with, it is by definition still being developed. Expect bleeding edge implementations to need work. If you don’t want that kind of hassle, please use the <a href="../maven/">stable releases</a>.</p>
-<h2 id="build-jmonkeyengine-from-github-source">Build jMonkeyEngine from Github source.<a class="headerlink" href="#build-jmonkeyengine-from-github-source" title="Permanent link">&para;</a></h2>
-<p>Here is the basic outline of our goal:</p>
-<ol>
-<li>
-<p>Install git client.</p>
-</li>
-<li>
-<p>Download jMonkeyEngine using git-client.</p>
-</li>
-<li>
-<p>Update jMonkeyEngine using git-client.</p>
-</li>
-<li>
-<p>Build jMonkeyEngine locally using gradle.</p>
-</li>
-</ol>
-<p>Repeat steps 3 and 4 whenever any changes have been committed to the master branch.</p>
-<ol>
-<li>Install Git Client:<br />
-    website: <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></li>
-</ol>
-<p>Now we need to get the engine source using the git client and build it locally. There are 3 batch files below provided for convenience (download, update, build) and can all be placed in the same directory and run without administrator privileges. For example, you can put all of these files into <code>D:\programming\</code> - and the scripts will create, download and update files in the <code>./jmonkeyengine/</code> sub-directory.</p>
-<ol>
-<li>
-<p>Download the Engine: <code>download.bat</code><br />
-    This file downloads the engine into a dir called “jmonkey” using the git client.</p>
-</li>
-<li>
-<p>Update the Engine: <code>update.bat</code><br />
-    This file downloads any changed files from github using the git client.</p>
-</li>
-<li>
-<p>Build the Engine: <code>build.bat</code><br />
-    This file builds the engine using the gradle wrapper and places them in your local repository.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This is USER-SPECIFIC. My files are stored in <code>C:\Users\James\.m2\repository</code></p>
-</div>
-<p>download.bat</p>
-<div class="highlight"><pre><span></span><code>@echo off
-echo "downloading engine..."
-git clone -b master --single-branch --depth 10 https://github.com/jMonkeyEngine/jMonkeyEngine/ jmonkeyengine
+<h1 id="build-the-engine-from-source">Build the engine from source<a class="headerlink" href="#build-the-engine-from-source" title="Permanent link">&para;</a></h1>
+<p>Build the engine when you want to contribute to jMonkeyEngine or test a change to its code. For a game project, create a project with the <a href="../../../getting-started/">Initializer</a> and use published engine modules.</p>
+<p>Clone the <a href="https://github.com/jMonkeyEngine/jmonkeyengine">engine repository</a> and follow its README for the build JDK and toolchain requirements; they can change between branches. On the current development branch Gradle requires JDK 17 or newer, and the build can provision its required compilation toolchain.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jMonkeyEngine/jmonkeyengine.git
+<span class="nb">cd</span><span class="w"> </span>jmonkeyengine
+./gradlew<span class="w"> </span>build
 </code></pre></div>
-<p>build.bat</p>
-<div class="highlight"><pre><span></span><code>@echo off
-
-echo "Building JME engine to your local maven repo...."
-cd jmonkeyengine
-gradlew.bat -PbuildJavaDoc=true install
-cd ..
-
-cmd /k
-</code></pre></div>
-<p>update.bat</p>
-<div class="highlight"><pre><span></span><code>@echo off
-cd jmonkeyengine
-git pull
-cd ..
-cmd /k
-</code></pre></div>
-</li>
-</ol>
-<h2 id="using-the-built-engine-in-your-game">Using the built engine in your game<a class="headerlink" href="#using-the-built-engine-in-your-game" title="Permanent link">&para;</a></h2>
-<p>Add the maven plugin to your build script, and put the mavenLocal() repository in your list of repositories. Then just reference the dependencies as you would normally. Note that we are now using version 3.3.+ of the engine.</p>
-<div class="highlight"><pre><span></span><code>apply plugin: 'maven'
-
-ext.jmeVersion = "[3.3,)"
-
-repositories {
-    mavenLocal()
-    mavenCentral()
-}
-
-dependencies {
-    compile "org.jmonkeyengine:jme3-core:$jmeVersion"
-    compile "org.jmonkeyengine:jme3-desktop:$jmeVersion"
-    compile "org.jmonkeyengine:jme3-lwjgl:$jmeVersion"
-}
-</code></pre></div>
-<p>For a detailed description of the separate jar files see <a href="../jme3_source_structure/#structure-of-jmonkeyengine3-jars">this list</a>.</p>
-<p>Learn more about:</p>
-<ul>
-<li>
-<p><a href="../simpleapplication_from_the_commandline/">Setting up JME3 on the commandline (generic)</a>.</p>
-</li>
-<li>
-<p><a href="../build_jme3_sources_with_netbeans/">Building JME3 from the sources with NetBeans</a></p>
-</li>
-</ul>
+<p>On Windows, use <code>gradlew.bat</code> instead. To run the example chooser, use <code>./gradlew runExamples</code>. For the available modules, see <a href="../jme3_source_structure/">Engine source structure</a>. Some platform modules have additional SDK and operating-system requirements; consult the repository README and the relevant module instructions.</p>
 
 
 
