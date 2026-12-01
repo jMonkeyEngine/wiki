@@ -63,13 +63,3 @@ jobs:
             git commit -m "Update documentation"
             git push origin HEAD:gh-pages
           fi
-      - name: Purge documentation cache when configured
-        env:
-          ZONE: ${{ secrets.JMONKEYENGINE_ORG_CLOUDFLARE_ZONE }}
-          TOKEN: ${{ secrets.JMONKEYENGINE_ORG_CLOUDFLARE_API_KEY }}
-        run: |
-          if [ -n "$ZONE" ] && [ -n "$TOKEN" ]; then
-            curl --fail-with-body -sS -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
-              -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-              --data '{"purge_everything":true}'
-          fi
