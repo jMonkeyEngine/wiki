@@ -4,11 +4,7 @@ Before you start, make certain you are familiar with the following concepts and 
 
 ## 3D Graphics and Audio
 
-**OpenGL** is the Open Graphics Library, a platform-independent specification for rendering 2D/3D computer graphics. For Java, there are two implementations of OpenGL-based renderers:
-
-1.  Lightweight Java Game Library (LWJGL).
-
-2.  Java OpenGL (JOGL)
+**OpenGL** is a graphics API used for rendering 2D and 3D scenes. jMonkeyEngine supports native OpenGL and ANGLE, which translates OpenGL ES calls to a graphics API supported by the platform. See [Rendering and displays](../../../rendering.md).
 
 **OpenAL** is the Open Audio Library, a platform-independent 3D audio API.
 
@@ -168,9 +164,9 @@ The more information you (the game designer) provide additionally to the Color M
 
 - **UV Maps / Texture Atlas**
 
-  Creating a texture for a cube is easy – but what about a character with a face and extremities? For more complex objects, you design the texture in the same ways as a flat sewing pattern: One image file contains the outline of the front, back, and side of the object, next to one another. Specific areas of the flat texture (UV coordinates) map onto certain areas of your 3D model (XYZ coordinates), hence the name UV map. Using UV Maps (also known as Texture Atlas), one model can have different textures on each side. You create one corresponding UV map for each texture.
+  Creating a texture for a cube is easy – but what about a character with a face and extremities? For more complex objects, you design the texture in the same ways as a flat sewing pattern: One image file contains the outline of the front, back, and side of the object, next to one another. Specific areas of the flat texture (UV coordinates) map onto certain areas of your 3D model (XYZ coordinates), hence the name UV map. Using UV maps, one model can have different textures on each side. You create one corresponding UV map for each texture.
 
-  Getting the seams and mappings right is crucial: You must use a graphic tool like Blender to create UV Maps (Texture Atlas) and store the coordinates correctly. It’s worth the while to learn this, UV mapped models look a lot more professional.
+  Getting the seams and mappings right is crucial: You must use a graphic tool like Blender to create UV maps and store the coordinates correctly. It’s worth the while to learn this, UV mapped models look a lot more professional.
 
 - **Albedo Maps**
 
@@ -188,7 +184,7 @@ See also: [Water](../../core/effect/water.md).
 
 ### MIP Map Texture
 
-MIP Map means that you provide one texture in two or three resolutions in one file (MIP = “multum” in parvo = “many” in one). Depending on how close (or far) the camera is, the engine automatically renders a more (or less) detailed texture for the object. Thus objects look detailed at close up, but also look good when viewed from far away. Good for everything, but requires more time to create and more space to store textures. If you don’t provide custom ones, the jMonkeyEngine creates basic MIP maps automatically as an optimization.
+A mipmap is a sequence of progressively smaller versions of a texture. The renderer can sample an appropriate level as the surface moves farther from the camera, reducing aliasing. Mipmaps may be supplied with an image or generated when the texture is loaded, depending on its settings.
 
 ### Procedural Textures
 
@@ -200,23 +196,9 @@ See also: [Blender: Every Material Known to Man](http://en.wikibooks.org/wiki/Bl
 
 ### Physically Based Rendering Textures (PBR)
 
-> Physically based rendering is an approach in computer graphics that seeks to render graphics in a way that more accurately models the flow of light in the real world.
+PBR materials describe how a surface responds to light. In the metallic-roughness workflow, base color, metallic and roughness values control its appearance; textures can vary those properties across the surface.
 
-— Wikipedia
-
-To simplify, PBR attempts to deliver photo realistic images based off the texture of a material and how light becomes more reflective the more you view it at an angle. In other words, it’s based on real physics. Everything has a reflection but accurately representing that reflection in video graphics has been mostly done with tricks prior to the introduction of PBR. Tricks as in using different lighting images (specular maps) overlaying color images (diffuse maps) to simulate shininess.
-
-With PBR, a materials “Metalness” (conductive) or "Dielectric" (insulator) and "Roughness" or lack thereof will determine how light gets reflected. For example, metal (Metalness) is smoother than dirt (dielectric) so has a higher reflection whereas the dirt would tend to absorb the light, just as in real world conditions.
-
-The technique described above is known as the “Metalness Workflow”. Where you are deciding whether the texture is metallic or dielectric and defining the amount of roughness for the texture.
-
-There is another workflow known as the “Specular Workflow”. In the metalness workflow the albedo map is used for both diffuse color and specular color. “Specular Workflow” uses a specular color map instead. In this workflow, the albedo map is the diffuse color, the specular map is the specular color, and you have a gray scale gloss map that is the same as the roughness map. The workflow is very similar to the old techniques used for making materials.
-
-This has been a brief introduction to PBR. In reality, it requires a significant amount of learning to implement correctly. Read the three part series of articles called, Physically Based Rendering, that can be found under the “Material, light, Shadow” topic for a more in depth explanation of PBR textures. This is a must read for any serious jME developer.
-
-See also: [Understanding Metalness](https://www.chaosgroup.com/blog/understanding-metalness).
-
-You should also conduct many searches on the subject, especially ones related to your modeling tool of choice.
+Metallic and roughness describe different properties: a metallic surface can be smooth or rough, as can a nonmetallic one. Lighting and the surrounding environment also have a major effect on the result. See [PBR and environment lighting](../../../pbr.md).
 
 ## Animation
 
@@ -250,7 +232,7 @@ JME3, the game engine, only loads and plays your recorded animations. You must u
     - The connection between bones and skin sections is gradual: You assign weights how much each skin polygon is affected by any bone’s motion.  
       E.g. when the thigh bone moves, the leg is fully affected, the hips joints less so, and the head not at all.
 
-    - jMonkeyEngine supports hardware skinning (on the GPU, not on the CPU).
+    - jMonkeyEngine supports both hardware and software skinning.
 
 3.  **Keyframe Animation:** A keyframe is one recorded snapshot of a motion sequence.
 
@@ -273,9 +255,9 @@ JME3, the game engine, only loads and plays your recorded animations. You must u
 
 - Inverse kinematics: “Given” the position of the character’s hand, what are the angles of all the character’s joints?
 
-### Controller and Channel
+### Animation composer and layers
 
-In the JME3 application, you register animated models to the Animation Controller. The controller object gives you access to the available animation sequences. The controller has several channels, each channel can run one animation sequence at a time. To run several sequences, you create several channels, and run them in parallel.
+An `AnimComposer` plays named animation clips on a model. Layers can be used to organize animation playback. See [Animation with AnimComposer](../../core/animation/animation_new.md).
 
 ## Artificial Intelligence (AI)
 

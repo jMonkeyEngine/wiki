@@ -109,16 +109,9 @@ Whether you work in a team or alone, keeping a version controlled repository of 
 
 ## Multi-Media Asset Pipeline
 
-| DO                                                                 | DON’T                                                                                                                                 |
-|--------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| Save original models+textures into `assets/Textures`.              | Don’t reference textures or models outside your JME project.                                                                          |
-| Save sounds into `assets/Sounds.`                                  | Don’t reference audio files outside your JME project.                                                                                 |
-| Create simple, low-polygon models.                                 | Don’t create high-polygon models, they render too slow to be useful in games.                                                         |
-| Only use Diffuse Map, Normal Map, Glow Map, Specular Map.          | Don’t use unsupported material properties that are not listed in the [Materials Overview](../../core/material/materials_overview.md). |
-| Use UV texture / texture atlases / baking for each texture map.    | Don’t create models based on multiple separate textures, it will break the model into separate meshes.                                |
-| Convert Models to j3o format. Move j3o files into `assets/Models`. | Don’t reference GLTF/Ogre/OBJ files in your load() code, because these unoptimized files are not packaged into the JAR.               |
+Keep source artwork and game assets organized in version control. In a project created with the [Initializer](../../../getting-started.md), put the assets used by the game in `game-assets/src/main/assets/`.
 
-Learn details about the [Multi-Media Asset Pipeline](multi-media_asset_pipeline.md) here.
+Export models as glTF and use PBR materials where appropriate. Test the exported model and lighting in the engine, and profile mesh and texture sizes on your target devices. See [Export and import glTF models](../../../gltf.md) and [PBR and environment lighting](../../../pbr.md).
 
 ## Development Phase
 
@@ -131,7 +124,7 @@ Learn details about the [Multi-Media Asset Pipeline](multi-media_asset_pipeline.
 Every jME3 game is centered around one main class that (directly or indirectly) extends com.jme3.app.[SimpleApplication](../../core/app/simpleapplication.md).
 
 !!! important
-    Note that although the "SimpleApplication" name might be misleading, all jME3 applications, including very large projects, are based on this class. The name only implies that this class itself is a simple application already. You make it "non-simple" by extending it!
+    `SimpleApplication` is a convenient starting point for games. Other application types, such as a headless server, can use different engine application classes.
 
 For your future game releases, you will want to rely on your own framework (based on jME): Your custom framework extends jME’s SimpleApplication, and includes your custom methods for loading, saving, and arranging your scenes, your custom navigation methods, your inputs for pausing and switching your custom screens, your custom user interface (options screen, HUD, etc), your custom NPC factory, your custom physics properties, your custom networking synchronization, etc.
 
@@ -246,7 +239,7 @@ Read all about [Custom Controls](../../core/scene/control/custom_controls.md) an
 
 - [Multithreading](../../core/app/multithreading.md) – Use concurrency for long-running background tasks, but don’t manipulate the scene graph from outside the main thread (update loop)!
 
-- Use a Java profiler supported by your runtime or IDE. The profiler presents statistics on the lifecycle of methods and objects. Performance problems may be caused by just a few methods that take long, or are called too often (try to cache values to avoid this). If object creation and garbage collection counts keep increasing, you are looking at a memory leak.
+- Use a Java profiler supported by your runtime or IDE. The profiler presents statistics on the lifecycle of methods and objects. Performance problems may be caused by just a few methods that take long, or are called too often (try to cache values to avoid this). Use allocation and heap profiles to investigate sustained memory growth and frequent garbage collection.
 
 ### Don’t Mess With Geometric State
 

@@ -50,4 +50,4 @@ You will notice a new file “MyLibrary.xml” is created in the plugins base pa
 
 Note that the files in the release folder are **not** automatically updated when the library changes, you have to pack and replace the jar and zip files manually. See the build script extension in the link below on how you can make your module build script do that automatically.
 
-After you are done, you can [contribute the plugin in the jMonkeyEngine SDK contribution update center](setup.md#jmonkeyengine-sdk-contributions-update-center).
+For current contribution instructions, see [Develop an SDK plugin](setup.md).

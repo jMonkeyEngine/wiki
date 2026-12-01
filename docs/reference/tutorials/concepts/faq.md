@@ -4,7 +4,7 @@
 
 ### How do I start writing a preconfigured jME game?
 
-Write a Java class that extends [com.jme3.app.SimpleApplication](https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-core/src/main/java/com/jme3/app/SimpleApplication.java).
+Create a project with the [Initializer](../../../getting-started.md), then write a Java class that extends [com.jme3.app.SimpleApplication](https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-core/src/main/java/com/jme3/app/SimpleApplication.java).
 
 **Learn more:**
 
@@ -70,21 +70,9 @@ Check that the asset key matches the packaged path, including filename case, and
 
 - [Asset Manager](../../core/asset/asset_manager.md)
 
-### What is java.lang.LinkageError: Version mismatch?
+### What is a native library version mismatch?
 
-This rare exception shows a message similar to the following: `Exception in thread "LWJGL" Renderer Thread java.lang.LinkageError: Version mismatch: jar version is (number), native library version is (another number)`. jME3 needs native libraries (.dll, .jnilib, lib\*.so files) to run LWJGL and jBullet. The correct versions of these libraries are included when you install the SDK or download the binaries. However there are circumstances where jME3 cannot determine which copy of the native library it should use:
-
-Possible Causes
-
-- If you install another application that needs a different version of a native library, and this app globally installs its version over jME3’s.
-
-- If an old copy of a native library is in your project directory, your home directory, or Java library path, or in the classpath.
-
-- If you permanently linked an old copy in your IDE’s settings.
-
-Java then assumes you prefer these native libraries over the bundled ones, and your jME3 application ends up running with the wrong version.
-
-To fix this, search for .dll (Windows), .jnilib (Mac), and .so (Linux) files for jBullet and LWJGL on your harddrive and in your path and IDE settings, and verify they don’t interfere. (If you have other jME versions installed and linked somehow, the outdated natives may also be in a lwjgl.jar or jbullet.jar file!)
+A native library version mismatch can occur when the Java dependencies and the native libraries loaded at runtime come from incompatible versions. Check your project's dependency versions and any explicitly configured native library paths, then rebuild and test the packaged application.
 
 ## I want to load my scene
 
@@ -488,7 +476,7 @@ Create and export an animated glTF model in a 3D editor, load it, then use its `
 
 - [Hello Animation](../beginner/hello_animation.md)
 
-- [Animation](../../core/anim/animation.md)
+- [Animation](../../core/animation/animation_new.md)
 
 - [Blender and glTF](../../../gltf.md)
 
@@ -498,7 +486,7 @@ Create and export an animated glTF model in a 3D editor, load it, then use its `
 
 ### How do I keep players from falling through walls and floors?
 
-Use collision detection. The most common solution is to use jme’s physics integration, jBullet.
+Use collision detection or a physics module to prevent objects from passing through the environment. See [Choosing a physics module](../../../physics.md) for available options.
 
 **Learn more:**
 
@@ -506,7 +494,7 @@ Use collision detection. The most common solution is to use jme’s physics inte
 
 - [Physics](../../physics/physics.md)
 
-- [com.jme3.bullet.](https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/common/java/com/jme3/bullet)
+- [Bullet physics](../../physics/physics.md)
 
 - CapsuleCollisionShape versus CompoundCollisionShape, CharacterControl versus RigidBodyControl.
 
@@ -522,9 +510,7 @@ Add physics controls to Spatials and give them spherical or cylindrical bounding
 
 - [com.jme3.bounding.](https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-core/src/main/java/com/jme3/bounding)
 
-- [com.jme3.bullet.collisions](https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/main/java/com/jme3/bullet/collision)
-
-- [com.jme3.bullet.control.RigidBodyControl.java](https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-bullet/src/common/java/com/jme3/bullet/control/RigidBodyControl.java)
+- [Collision detection](../../physics/collision/physics_listeners.md)
 
 **Code sample:**
 
@@ -542,7 +528,7 @@ bulletAppState.setDebugEnabled(true);
 
 ### How do I make a walking character?
 
-You can use jBullet’s CharacterControl that locks a physical object upright, so it does not tip over when moving/walking (as tall physical objects are typically wanted to).
+A Bullet physics module provides character controls that keep a character upright while it moves and interacts with the environment.
 
 **Learn more:**
 
@@ -562,7 +548,7 @@ Use a VehicleControl that supports suspension behavior.
 
 - [Vehicles](../../physics/control/vehicles.md)
 
-- [com.jme3.bullet.control.VehicleControl](https://github.com/jMonkeyEngine/jmonkeyengine/tree/master/jme3-bullet/src/common/java/com/jme3/bullet/control/)
+- [Choosing a physics module](../../../physics.md)
 
 **Code Sample:**
 
@@ -757,7 +743,7 @@ rootNode.attachChild(sky);
 
 ### How do I read out graphic card capabilities?
 
-If your game is heavily using features that older cards do not support, you can [Read Graphic Card Capabilities](../how-to/java/read_graphic_card_capabilites.md) in the beginning before starting the app, and then decide how to proceed.
+If your game is heavily using features that older cards do not support, you can [read graphics capabilities](../how-to/java/read_graphic_card_capabilites.md) after the renderer initializes and choose a suitable fallback.
 
 ```java
 Collection<com.jme3.renderer.Caps> caps = renderer.getCaps();
@@ -781,7 +767,7 @@ Batching means that all Geometries with the same Material are combined into one 
 
 ### How do I prevent users from unzipping my JAR?
 
-Add an [obfuscator to the Ant script](https://github.com/Guardsquare/proguard). The SDK comes with a basic obfuscation script that you can enable in the project settings.
+A JAR is an archive, so players can inspect its contents. Obfuscation can make code harder to read, but cannot keep assets or secrets hidden from someone running the game. Keep secrets on a trusted server.
 
 ## I want to do maths
 
