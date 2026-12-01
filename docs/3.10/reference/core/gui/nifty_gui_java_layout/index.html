@@ -1,0 +1,6369 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn to create games with jMonkeyEngine">
+      
+      
+      
+        <link rel="canonical" href="https://wiki.jmonkeyengine.org/docs/3.10/reference/core/gui/nifty_gui_java_layout/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Laying Out the GUI in Java - jMonkeyEngine Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script>try{const scope=__md_scope.pathname;const key=scope+".__source_repository";const repo="https://github.com/jMonkeyEngine/jmonkeyengine";if(sessionStorage.getItem(key)!==repo){sessionStorage.removeItem(scope+".__source");sessionStorage.setItem(key,repo);}}catch(e){}</script>
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#laying-out-the-gui-in-java" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="jMonkeyEngine Documentation" class="md-header__button md-logo" aria-label="jMonkeyEngine Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/jme-logo.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            jMonkeyEngine Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Laying Out the GUI in Java
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jMonkeyEngine/jmonkeyengine" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="jMonkeyEngine Documentation" class="md-nav__button md-logo" aria-label="jMonkeyEngine Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/jme-logo.webp" alt="logo">
+
+    </a>
+    jMonkeyEngine Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jMonkeyEngine/jmonkeyengine" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first application
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug, build and distribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../gltf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export and import glTF models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../pbr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PBR and environment lighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beginner Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Beginner Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/beginner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_simpleapplication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello SimpleApplication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_asset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Asset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_main_event_loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Update Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_input_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Input System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_material/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Material
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_picking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Picking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Terrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/beginner/hello_physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently Asked Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/math_for_dummies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math for Dummies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/math_cheet_sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D math "cheat sheet"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/rotate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-D Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/math_primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Math: A Practical Starting Point
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/multi-media_asset_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Media Asset Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/the_scene_graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Scene Graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/scenegraph_for_dummies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scene Graph for Dummies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Graphics Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/transparency_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transparency Sorting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engine Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/simpleapplication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleApplication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/appsettings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AppSettings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controlling Game Logic
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Controlling Game Logic
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/update_loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/state/application_states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/control/custom_controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nav Meshes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nav Meshes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../nav-meshes/recast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recast and Detour in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scene Graph
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scene Graph
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/traverse_scenegraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traverse SceneGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/spatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial: Node vs Geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mesh
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mesh
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/custom_meshes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Meshes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/shape/shape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/3d_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../asset/asset_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../export/save_and_load/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saving and Loading Nodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../collision/collision_and_intersection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collision and Intersection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scene/control/level_of_detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Level of Detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation, Scene
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Animation, Scene
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/animation_new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation with AnimComposer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation-Old (AnimControl)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cinematic/cinematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinematics (cutscenes, fake destruction physics)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cinematic/motionpath/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MotionPaths and Waypoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material, Light, Shadow
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Material, Light, Shadow
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials and textures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material/how_to_use_materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material/j3m_material_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    .j3m Material Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material/material_definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    .j3md Material Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material/materials_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    .j3md Properties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shader/jme3_shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shaders and JME3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shader/jme3_shadernodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shader Node System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shader/shader_primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started with Shaders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../light/light_and_shadow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Light and Shadow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../texture/anisotropic_filtering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anisotropic Filtering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material/normal_types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normal Map Conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio, Video
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio, Video
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../screenshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screenshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../audio/audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing Sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../audio/audio_environment_presets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio Environment Presets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/state/capture_audio_video_to_a_file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capture Audio/Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering and Effects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Rendering and Effects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering and displays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tone-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tone mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/java/swing_canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swing Canvas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/java/read_graphic_card_capabilites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read Graphics Capabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/render_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Render Pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../effect/effects_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effects Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../effect/bloom_and_glow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bloom and Glow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../effect/particle_emitters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Emitters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Landscapes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Landscapes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky and environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terrain/terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain (TerraMonkey)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../collision/terrain_collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain Collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../effect/water/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Water
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../effect/post-processor_water/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-Processor Water
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocks: Voxel Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributions/lanscapes/vegetationsystem/vegetationsystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vegetation System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Camera
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/making_the_camera_follow_a_character/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Follow a Character
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/remote-controlling_the_camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote-Controlling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/multiple_camera_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Camera Views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../renderer/jme3_renderbuckets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Render Buckets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input and gamepads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../input/input_handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../input/mouse_picking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Picking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../input/combo_moves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combo Moves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Interface
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Interface
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../user-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/java/localization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topic_gui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GUI Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_15_4" id="__nav_15_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lemur
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_15_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lemur
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../lemur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/jMonkeyEngine-Contributions/Lemur/wiki" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lemur documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_15_5" id="__nav_15_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nifty GUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_15_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nifty GUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui_best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui_scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui_overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui_projection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nifty_gui_popup_menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Popup Menu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/hud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Head-Up Display (HUD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vr/virtualreality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Reality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a physics module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_17_2" id="__nav_17_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bullet Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_17_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bullet Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/bullet_multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Threaded Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/collision/physics_listeners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collision Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/joint/hinges_and_joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hinges and Joints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/control/walking_character/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Walking Character
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/control/ragdoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ragdoll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/control/vehicles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/control/softbody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Softbody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics/bullet_pitfalls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bullet Physics Pitfalls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../networking/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SpiderMonkey guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../networking/headless_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../networking/monkey_zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Player Demo Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../networking/networking_primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_19">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SDK reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sdk/sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sdk/scene_explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scene Explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sdk/scene_composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scene Composer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sdk/development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDK development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../community-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets and developer resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/util/free_skymaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to create free skymaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../native-image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Image with GraalVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../saferalloc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native memory and SaferAlloc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multithreading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/concepts/optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Debugging
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging with Wireframes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/how-to/java/logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://javadoc.jmonkeyengine.org/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JavaDoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sample-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implement-your-gui-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implement Your GUI Layout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implement Your GUI Layout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#make-screens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make Screens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-panels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make Panels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-content-to-panels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Content to Panels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding Content to Panels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Images
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-static-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Static Text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add Controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#label-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Label Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#button-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Button Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intermediate-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intermediate Result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nifty-java-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nifty Java Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/jMonkeyEngine/wiki/edit/master/docs/reference/core/gui/nifty_gui_java_layout.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="laying-out-the-gui-in-java">Laying Out the GUI in Java<a class="headerlink" href="#laying-out-the-gui-in-java" title="Permanent link">&para;</a></h1>
+<ol>
+<li>
+<p><a href="../nifty_gui/">Nifty GUI Concepts</a></p>
+</li>
+<li>
+<p><a href="../nifty_gui_best_practices/">Nifty GUI Best Practices</a></p>
+</li>
+<li>
+<p><a href="../nifty_gui_xml_layout/">Nifty GUI XML Layout</a> or <strong>Nifty GUI Java Layout</strong></p>
+</li>
+<li>
+<p><a href="../nifty_gui_overlay/">Nifty GUI Overlay</a> or <a href="../nifty_gui_projection/">Nifty GUI Projection</a></p>
+</li>
+<li>
+<p><a href="../nifty_gui_java_interaction/">Interact with the GUI from Java</a></p>
+</li>
+</ol>
+<p>You can “draw” the GUI to the screen by writing Java code – alternatively to using XML. Typically you lay out the static base GUI in XML, and use Java commands if you need to change the GUI dynamically at runtime. In theory, you can also lay out the whole GUI in Java (but we don’t cover that here).</p>
+<h2 id="sample-code">Sample Code<a class="headerlink" href="#sample-code" title="Permanent link">&para;</a></h2>
+<p>Sample project</p>
+<ul>
+<li>
+<p><strong>Original Source Code:</strong> <a href="https://github.com/nifty-gui/nifty-gui/tree/1.4/nifty-examples/src/main/java/de/lessvoid/nifty/examples/defaultcontrols">/nifty-examples/src/main/java/de/lessvoid/nifty/examples/defaultcontrols/</a>.</p>
+</li>
+<li>
+<p><strong>Download demo project:</strong> <a href="../../../../reference-assets/core/_attachments/niftyguidemo.zip">niftyguidemo.zip</a> (jme3-ready)<br />
+  The full demo ZIP is based on <code>de.lessvoid.nifty.examples.controls.ControlsDemo.java</code>.</p>
+</li>
+<li>
+<p>The demo is a SimpleApplication-based game (use e.g. the BasicGame template in the jMonkeyEngine SDK).</p>
+</li>
+<li>
+<p>Copy images and sound files into your project’s <code>assets/Interface/</code> directory. (In this example, I copied them from <code>nifty-default-controls-examples/trunk/src/main/resources/</code> to <code>assets/Interface/</code>).</p>
+</li>
+<li>
+<p>Make sure to use paths relative to your project’s <code>assets/</code> directory.</p>
+<ul>
+<li>
+<p>E.g. for .fnt/.png/.jpg files use filename <code>Interface/yang.png</code> not filename <code>yang.png</code>.</p>
+</li>
+<li>
+<p>E.g. for .wav/.ogg files use filename <code>Interface/sounds/gong.wav</code> not filename <code>sounds/gong.wav</code>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Just so you get a quick picture what Nifty GUI's Java Syntax looks like, here is the most basic example. It creates a screen with a layer and a panel that contains a button.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">mygame</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.Application</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.SimpleApplication</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.state.BaseAppState</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.niftygui.NiftyJmeDisplay</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.Nifty</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.LayerBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.PanelBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.ScreenBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.controls.button.builder.ButtonBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.screen.DefaultScreenController</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyStartScreen</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">BaseAppState</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">Application</span><span class="w"> </span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//It is technically safe to do all initialization and cleanup in the</span>
+<span class="w">        </span><span class="c1">//onEnable()/onDisable() methods. Choosing to use initialize() and</span>
+<span class="w">        </span><span class="c1">//cleanup() for this is a matter of performance specifics for the</span>
+<span class="w">        </span><span class="c1">//implementor.</span>
+<span class="w">        </span><span class="c1">//TODO: initialize your AppState, e.g. attach spatials to rootNode</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">(</span><span class="n">Application</span><span class="w"> </span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//TODO: clean up what you initialized in the initialize method,</span>
+<span class="w">        </span><span class="c1">//e.g. remove all spatials from rootNode</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//onEnable()/onDisable() can be used for managing things that should</span>
+<span class="w">    </span><span class="c1">//only exist while the state is enabled. Prime examples would be scene</span>
+<span class="w">    </span><span class="c1">//graph attachment or input listener attachment.</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onEnable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NiftyJmeDisplay</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NiftyJmeDisplay</span><span class="p">.</span><span class="na">newNiftyJmeDisplay</span><span class="p">(</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAssetManager</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getInputManager</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAudioRenderer</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="p">.</span><span class="na">getNifty</span><span class="p">();</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">().</span><span class="na">addProcessor</span><span class="p">(</span><span class="n">niftyDisplay</span><span class="p">);</span>
+<span class="w">        </span><span class="p">((</span><span class="n">SimpleApplication</span><span class="p">)</span><span class="w"> </span><span class="n">getApplication</span><span class="p">()).</span><span class="na">getFlyByCamera</span><span class="p">().</span><span class="na">setDragToRotate</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">loadStyleFile</span><span class="p">(</span><span class="s">"nifty-default-styles.xml"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">loadControlFile</span><span class="p">(</span><span class="s">"nifty-default-controls.xml"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// &lt;screen&gt;</span>
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"Screen_ID"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"Hello Nifty Screen"</span><span class="p">){{</span>
+<span class="w">            </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span><span class="w"> </span><span class="c1">// Screen properties</span>
+
+<span class="w">            </span><span class="c1">// &lt;layer&gt;</span>
+<span class="w">            </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"Layer_ID"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutVertical</span><span class="p">();</span><span class="w"> </span><span class="c1">// layer properties, add more...</span>
+
+<span class="w">                </span><span class="c1">// &lt;panel&gt;</span>
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"Panel_ID"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                   </span><span class="n">childLayoutCenter</span><span class="p">();</span><span class="w"> </span><span class="c1">// panel properties, add more...</span>
+
+<span class="w">                    </span><span class="c1">// GUI elements</span>
+<span class="w">                    </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ButtonBuilder</span><span class="p">(</span><span class="s">"Button_ID"</span><span class="p">,</span><span class="w"> </span><span class="s">"Hello Nifty"</span><span class="p">){{</span>
+<span class="w">                        </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">                        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"5%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}});</span>
+
+<span class="w">                    </span><span class="c1">//.. add more GUI elements here</span>
+
+<span class="w">                </span><span class="p">}});</span>
+<span class="w">                </span><span class="c1">// &lt;/panel&gt;</span>
+<span class="w">              </span><span class="p">}});</span>
+<span class="w">            </span><span class="c1">// &lt;/layer&gt;</span>
+<span class="w">          </span><span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+<span class="w">        </span><span class="c1">// &lt;/screen&gt;</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">gotoScreen</span><span class="p">(</span><span class="s">"Screen_ID"</span><span class="p">);</span><span class="w"> </span><span class="c1">// start the screen</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onDisable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//Called when the state was previously enabled but is now disabled</span>
+<span class="w">        </span><span class="c1">//either because setEnabled(false) was called or the state is being</span>
+<span class="w">        </span><span class="c1">//cleaned up.</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">tpf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//TODO: implement behavior during runtime</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="implement-your-gui-layout">Implement Your GUI Layout<a class="headerlink" href="#implement-your-gui-layout" title="Permanent link">&para;</a></h2>
+<p><img src="../../../../reference-assets/core/_images/gui/gui-layout-draft.png" alt="gui-layout-draft.png" /></p>
+<p>In this tutorial, you recreate the same screen as in the <a href="../nifty_gui_xml_layout/">Laying out the GUI in XML</a> example.</p>
+<p>Create an Screen.Java file that extends BaseAppState in the mygame directory of your project. One Java file can contain several, or even all screens. As a reminder: Nifty displays one screen at a time; a screen contains several layers on top of one another; each layer contains panels that are embedded into another; the panels contain the actual content (text, images, or controls).</p>
+<p>Next, setup your Nifty display.</p>
+<div class="highlight"><pre><span></span><code><span class="n">NiftyJmeDisplay</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NiftyJmeDisplay</span><span class="p">.</span><span class="na">newNiftyJmeDisplay</span><span class="p">(</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAssetManager</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getInputManager</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAudioRenderer</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">());</span>
+
+<span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="p">.</span><span class="na">getNifty</span><span class="p">();</span>
+<span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">().</span><span class="na">addProcessor</span><span class="p">(</span><span class="n">niftyDisplay</span><span class="p">);</span>
+<span class="p">((</span><span class="n">SimpleApplication</span><span class="p">)</span><span class="w"> </span><span class="n">getApplication</span><span class="p">()).</span><span class="na">getFlyByCamera</span><span class="p">().</span><span class="na">setDragToRotate</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+
+<span class="n">nifty</span><span class="p">.</span><span class="na">loadStyleFile</span><span class="p">(</span><span class="s">"nifty-default-styles.xml"</span><span class="p">);</span>
+<span class="n">nifty</span><span class="p">.</span><span class="na">loadControlFile</span><span class="p">(</span><span class="s">"nifty-default-controls.xml"</span><span class="p">);</span>
+
+<span class="c1">// &lt;!-- ... --&gt;</span>
+
+<span class="n">nifty</span><span class="p">.</span><span class="na">gotoScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">);</span><span class="w"> </span><span class="c1">// start the screen</span>
+</code></pre></div>
+<h3 id="make-screens">Make Screens<a class="headerlink" href="#make-screens" title="Permanent link">&para;</a></h3>
+<p>The following minimal Java file contains a start screen and a HUD screen. (Neither has been defined yet.)</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+
+<span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"hud"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"hud"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>Every Nifty GUI must have a start screen. The others (in this example, the HUD screen) are optional.</p>
+<h3 id="make-layers">Make Layers<a class="headerlink" href="#make-layers" title="Permanent link">&para;</a></h3>
+<p>The following Java code shows how we add layers to the start screen and HUD screen. Add the following to your <code>Screen.java</code> file:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// layer added</span>
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#000f"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="w">    </span><span class="p">}});</span>
+
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"foreground"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0000"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="w">    </span><span class="c1">// layer added</span>
+
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>Repeat the same, but use</p>
+<div class="highlight"><pre><span></span><code>nifty.addScreen("hud", new ScreenBuilder("hud"){{
+</code></pre></div>
+<p>for the HUD screen.</p>
+<p>In a layer, you can now add panels and arrange them. Panels are containers that mark the areas where you want to display text, images, or controls (buttons etc) later.</p>
+<h3 id="make-panels">Make Panels<a class="headerlink" href="#make-panels" title="Permanent link">&para;</a></h3>
+<p>A panel is the inner-most container (that will contain the actual content: text, images, or controls). You place panels inside layers. The following panels go into in the <code>start</code> screen <code>foreground</code> layer:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// layer added</span>
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#000f"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="w">    </span><span class="p">}});</span>
+
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"foreground"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0000"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// panel added</span>
+<span class="w">        </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#f008"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">height</span><span class="p">(</span><span class="s">"25%"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}});</span>
+
+<span class="w">        </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_mid"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0f08"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}});</span>
+
+<span class="w">        </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">childLayoutHorizontal</span><span class="p">();</span>
+<span class="w">            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#00f8"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">height</span><span class="p">(</span><span class="s">"25%"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_left"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#44f8"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}});</span>
+
+<span class="w">            </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#88f8"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}});</span>
+<span class="w">        </span><span class="p">}});</span><span class="w"> </span><span class="c1">// panel added</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="w">    </span><span class="c1">// layer added</span>
+
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>The following panels go into in the <code>hud</code> screen:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"hud"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"hud"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#000f"</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="w">    </span><span class="p">}});</span>
+
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"foreground"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutHorizontal</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0000"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// panel added</span>
+<span class="w">        </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_left"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0f08"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">width</span><span class="p">(</span><span class="s">"80%"</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// &lt;!-- spacer --&gt;</span>
+<span class="w">        </span><span class="p">}});</span>
+
+<span class="w">        </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#00f8"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">width</span><span class="p">(</span><span class="s">"20%"</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right1"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#00f8"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}});</span>
+
+<span class="w">            </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right2"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#44f8"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}});</span>
+
+<span class="w">            </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bot_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#88f8"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">height</span><span class="p">(</span><span class="s">"70%"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}});</span>
+<span class="w">        </span><span class="p">}});</span><span class="w"> </span><span class="c1">// panel added</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>Try the sample. Remember to activate a screen using <code>nifty.gotoScreen("start");</code> or <code>hud</code> respectively. The result should look as follows:</p>
+<p><img src="../../../../reference-assets/core/_images/gui/nifty-gui-panels.png" alt="nifty-gui-panels.png" /></p>
+<h2 id="adding-content-to-panels">Adding Content to Panels<a class="headerlink" href="#adding-content-to-panels" title="Permanent link">&para;</a></h2>
+<p>See also <a href="https://github.com/nifty-gui/nifty-gui/raw/1.4/nifty-core/manual/nifty-gui-the-manual-1.3.2.pdf">Nifty GUI - the Manual: Layouts</a> on the Nifty GUI site.</p>
+<h3 id="add-images">Add Images<a class="headerlink" href="#add-images" title="Permanent link">&para;</a></h3>
+<p>The <code>start-background.png</code> image is a fullscreen background picture. In the <code>start</code> screen, add the following image element:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// layer added</span>
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#000f"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// add image</span>
+<span class="w">        </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/start-background.png"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}});</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="w">    </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>The <code>hud-frame.png</code> image is a transparent frame that we use as HUD decoration. In the <code>hud</code> screen, add the following image element:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"hud"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"hud"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+
+<span class="w">    </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#000f"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// add image</span>
+<span class="w">        </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/hud-frame.png"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}});</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="w">    </span><span class="c1">// &lt;!-- ... --&gt;</span>
+<span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+</code></pre></div>
+<p>The <code>face1.png</code> image is an image that you want to use as a status icon. In the <code>hud</code> screens <code>foreground</code> layer, add the following image element:</p>
+<div class="highlight"><pre><span></span><code><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right2"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#44f8"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// add image</span>
+<span class="w">    </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/face1.png"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"30%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+</code></pre></div>
+<p>This image is scaled to use 50% of the height and 30% of the width of its container.</p>
+<h3 id="add-static-text">Add Static Text<a class="headerlink" href="#add-static-text" title="Permanent link">&para;</a></h3>
+<p>The game title is a typical example of static text. In the <code>start</code> screen <code>foreground</code> layer, add the following text element:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// panel added</span>
+<span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#f008"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"25%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">text</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">TextBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span><span class="s">"My Cool Game"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">font</span><span class="p">(</span><span class="s">"Interface/Fonts/Default.fnt"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+</code></pre></div>
+<p>For longer pieces of static text, such as an introduction, you can use <code>wrap="true"</code>. Setting <code>wrap="true"</code> will only work when you set a width for the text element, so that Nifty knows when to wrap a line. Add the following text element to the <code>Start</code> screen <code>foreground</code> layer:</p>
+<div class="highlight"><pre><span></span><code><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_mid"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#0f08"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// add text</span>
+<span class="w">    </span><span class="n">text</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">TextBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span><span class="s">"Here goes some text describing the game and the rules and stuff. "</span>
+<span class="w">           </span><span class="o">+</span><span class="w"> </span><span class="s">"Incidentally, the text is quite long and needs to wrap at the end of lines."</span><span class="p">);</span>
+<span class="w">        </span><span class="n">font</span><span class="p">(</span><span class="s">"Interface/Fonts/Default.fnt"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">wrap</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+</code></pre></div>
+<p>The font used is jME3’s default font “Interface/Fonts/Default.fnt” which is included in the jMonkeyEngine.JAR. You can add your own fonts to your own <code>assets/Interface</code> directory. Set your font to the one you created during the start of the <a href="../nifty_gui_xml_layout/#implement-your-gui-layout">Gui Implementation</a> phase of your game.</p>
+<h3 id="add-controls">Add Controls<a class="headerlink" href="#add-controls" title="Permanent link">&para;</a></h3>
+<p>Before you can use any control, you must load a Control Definition first. That’s why we add the following two lines <em>before</em> the screen definitions:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">loadStyleFile</span><span class="p">(</span><span class="s">"nifty-default-styles.xml"</span><span class="p">);</span>
+<span class="n">nifty</span><span class="p">.</span><span class="na">loadControlFile</span><span class="p">(</span><span class="s">"nifty-default-controls.xml"</span><span class="p">);</span>
+</code></pre></div>
+<h4 id="label-control">Label Control<a class="headerlink" href="#label-control" title="Permanent link">&para;</a></h4>
+<p>Use label controls for text that you want to edit dynamically from Java. One example for this is the score display. In the <code>hud</code> screen’s <code>foreground</code> layer, add the following text element:</p>
+<div class="highlight"><pre><span></span><code><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right1"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#00f8"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LabelBuilder</span><span class="p">(){{</span>
+<span class="w">        </span><span class="n">color</span><span class="p">(</span><span class="s">"#000"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span><span class="s">"123"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+</code></pre></div>
+<p>Note that the width and height do not scale the bitmap font, but make indirectly certain it is centered. If you want a different size for the font, you need to provide an extra bitmap font (they come with fixes sizes and don’t scale well).</p>
+<h4 id="button-control">Button Control<a class="headerlink" href="#button-control" title="Permanent link">&para;</a></h4>
+<p>Our GUI plan asks for two buttons on the start screen. You add the Start and Quit buttons to the bottom panel of the <code>start</code> screen using the <code>&lt;control&gt;</code> element:</p>
+<div class="highlight"><pre><span></span><code><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_left"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#44f8"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// add control</span>
+<span class="w">    </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ButtonBuilder</span><span class="p">(</span><span class="s">"StartButton"</span><span class="p">,</span><span class="w"> </span><span class="s">"Start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+
+<span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">(</span><span class="s">"#88f8"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// add control</span>
+<span class="w">    </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ButtonBuilder</span><span class="p">(</span><span class="s">"QuitButton"</span><span class="p">,</span><span class="w"> </span><span class="s">"Quit"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">        </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}});</span>
+<span class="p">}});</span>
+</code></pre></div>
+<p>Note that these controls don’t do anything yet – we’ll get to that soon.</p>
+<h4 id="other-controls">Other Controls<a class="headerlink" href="#other-controls" title="Permanent link">&para;</a></h4>
+<p>Nifty additionally offers many customizable controls such as check boxes, text fields, menus, chats, tabs, …</p>
+<p>See also:</p>
+<ul>
+<li>
+<p><a href="https://github.com/nifty-gui/nifty-gui/raw/1.4/nifty-core/manual/nifty-gui-the-manual-1.3.2.pdf">Nifty GUI - the Manual: Elements</a></p>
+</li>
+<li>
+<p><a href="https://github.com/nifty-gui/nifty-gui/wiki/Controls">Controls</a></p>
+</li>
+</ul>
+<h2 id="intermediate-result">Intermediate Result<a class="headerlink" href="#intermediate-result" title="Permanent link">&para;</a></h2>
+<p>When you preview this code in the jMonkeyEngine SDK, our tutorial demo should looks as follows: A start screen with two buttons, and a game screen with a simple HUD frame and a blue cube (which stands for any jME3 game content).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Remove all lines that set background colors, you only needed them to see the arrangement.</p>
+</div>
+<p><img src="../../../../reference-assets/core/_images/gui/nifty-gui-simple-demo.png" alt="nifty-gui-simple-demo.png" /></p>
+<p>Your <code>Screen.java</code> file should look like this:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">mygame</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.Application</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.SimpleApplication</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.app.state.BaseAppState</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.jme3.niftygui.NiftyJmeDisplay</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.Nifty</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.ImageBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.LayerBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.PanelBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.ScreenBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.builder.TextBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.controls.button.builder.ButtonBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.controls.label.builder.LabelBuilder</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">de.lessvoid.nifty.screen.DefaultScreenController</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Screen</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">BaseAppState</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">Application</span><span class="w"> </span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//It is technically safe to do all initialization and cleanup in the</span>
+<span class="w">        </span><span class="c1">//onEnable()/onDisable() methods. Choosing to use initialize() and</span>
+<span class="w">        </span><span class="c1">//cleanup() for this is a matter of performance specifics for the</span>
+<span class="w">        </span><span class="c1">//implementor.</span>
+<span class="w">        </span><span class="c1">//TODO: initialize your AppState, e.g. attach spatials to rootNode</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">(</span><span class="n">Application</span><span class="w"> </span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//TODO: clean up what you initialized in the initialize method,</span>
+<span class="w">        </span><span class="c1">//e.g. remove all spatials from rootNode</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//onEnable()/onDisable() can be used for managing things that should</span>
+<span class="w">    </span><span class="c1">//only exist while the state is enabled. Prime examples would be scene</span>
+<span class="w">    </span><span class="c1">//graph attachment or input listener attachment.</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onEnable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NiftyJmeDisplay</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NiftyJmeDisplay</span><span class="p">.</span><span class="na">newNiftyJmeDisplay</span><span class="p">(</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAssetManager</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getInputManager</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getAudioRenderer</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">Nifty</span><span class="w"> </span><span class="n">nifty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">niftyDisplay</span><span class="p">.</span><span class="na">getNifty</span><span class="p">();</span>
+<span class="w">        </span><span class="n">getApplication</span><span class="p">().</span><span class="na">getGuiViewPort</span><span class="p">().</span><span class="na">addProcessor</span><span class="p">(</span><span class="n">niftyDisplay</span><span class="p">);</span>
+<span class="w">        </span><span class="p">((</span><span class="n">SimpleApplication</span><span class="p">)</span><span class="w"> </span><span class="n">getApplication</span><span class="p">()).</span><span class="na">getFlyByCamera</span><span class="p">().</span><span class="na">setDragToRotate</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">loadStyleFile</span><span class="p">(</span><span class="s">"nifty-default-styles.xml"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">loadControlFile</span><span class="p">(</span><span class="s">"nifty-default-controls.xml"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"start"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+<span class="w">            </span><span class="c1">// layer added</span>
+<span class="w">            </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="c1">//                backgroundColor("#000f");</span>
+
+<span class="w">                </span><span class="c1">// add image</span>
+<span class="w">                </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/start-background.png"</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}});</span>
+<span class="w">            </span><span class="p">}});</span>
+
+<span class="w">            </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"foreground"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="c1">//                backgroundColor("#0000");</span>
+
+<span class="w">                </span><span class="c1">// panel added</span>
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                    </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="c1">//                    backgroundColor("#f008");</span>
+<span class="w">                    </span><span class="n">height</span><span class="p">(</span><span class="s">"25%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="n">text</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">TextBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">text</span><span class="p">(</span><span class="s">"My Cool Game"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">font</span><span class="p">(</span><span class="s">"Interface/Fonts/Arial.fnt"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}});</span>
+<span class="w">                </span><span class="p">}});</span>
+
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_mid"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                    </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="c1">//                    backgroundColor("#0f08");</span>
+<span class="w">                    </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="c1">// add text</span>
+<span class="w">                    </span><span class="n">text</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">TextBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">text</span><span class="p">(</span><span class="s">"Here goes some text describing the game and the rules and stuff. "</span>
+<span class="w">                           </span><span class="o">+</span><span class="w"> </span><span class="s">"Incidentally, the text is quite long and needs to wrap at the end of lines. "</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">font</span><span class="p">(</span><span class="s">"Interface/Fonts/Arial.fnt"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">wrap</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}});</span>
+<span class="w">                </span><span class="p">}});</span>
+
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">childLayoutHorizontal</span><span class="p">();</span>
+<span class="w">                    </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="c1">//                    backgroundColor("#00f8");</span>
+<span class="w">                    </span><span class="n">height</span><span class="p">(</span><span class="s">"25%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">width</span><span class="p">(</span><span class="s">"75%"</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_left"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="c1">//                        backgroundColor("#44f8");</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="c1">// add control</span>
+<span class="w">                        </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ButtonBuilder</span><span class="p">(</span><span class="s">"StartButton"</span><span class="p">,</span><span class="w"> </span><span class="s">"Start"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">}});</span>
+<span class="w">                    </span><span class="p">}});</span>
+
+<span class="w">                    </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bottom_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="c1">//                        backgroundColor("#88f8");</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="c1">// add control</span>
+<span class="w">                        </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ButtonBuilder</span><span class="p">(</span><span class="s">"QuitButton"</span><span class="p">,</span><span class="w"> </span><span class="s">"Quit"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">width</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">}});</span>
+<span class="w">                    </span><span class="p">}});</span>
+<span class="w">                </span><span class="p">}});</span><span class="w"> </span><span class="c1">// panel added</span>
+<span class="w">            </span><span class="p">}});</span>
+<span class="w">            </span><span class="c1">// layer added</span>
+
+<span class="w">        </span><span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">addScreen</span><span class="p">(</span><span class="s">"hud"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScreenBuilder</span><span class="p">(</span><span class="s">"hud"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">            </span><span class="n">controller</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DefaultScreenController</span><span class="p">());</span>
+
+<span class="w">            </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"background"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="c1">//                backgroundColor("#000f");</span>
+
+<span class="w">                </span><span class="c1">// add image</span>
+<span class="w">                </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/hud-frame.png"</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}});</span>
+<span class="w">            </span><span class="p">}});</span>
+
+<span class="w">            </span><span class="n">layer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LayerBuilder</span><span class="p">(</span><span class="s">"foreground"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                </span><span class="n">childLayoutHorizontal</span><span class="p">();</span>
+<span class="c1">//                backgroundColor("#0000");</span>
+
+<span class="w">                </span><span class="c1">// panel added</span>
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_left"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="c1">//                    backgroundColor("#0f08");</span>
+<span class="w">                    </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">width</span><span class="p">(</span><span class="s">"80%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="c1">// &lt;!-- spacer --&gt;</span>
+<span class="w">                </span><span class="p">}});</span>
+
+<span class="w">                </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                    </span><span class="n">childLayoutVertical</span><span class="p">();</span>
+<span class="c1">//                    backgroundColor("#00f8");</span>
+<span class="w">                    </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">width</span><span class="p">(</span><span class="s">"20%"</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right1"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="c1">//                        backgroundColor("#00f8");</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="n">control</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LabelBuilder</span><span class="p">(){{</span>
+<span class="w">                            </span><span class="n">color</span><span class="p">(</span><span class="s">"#000"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">text</span><span class="p">(</span><span class="s">"123"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">height</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">}});</span>
+<span class="w">                    </span><span class="p">}});</span>
+
+<span class="w">                    </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_top_right2"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="c1">//                        backgroundColor("#44f8");</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"15%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="c1">// add image</span>
+<span class="w">                        </span><span class="n">image</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ImageBuilder</span><span class="p">()</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                            </span><span class="n">filename</span><span class="p">(</span><span class="s">"Interface/face1.png"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">alignCenter</span><span class="p">();</span>
+<span class="w">                            </span><span class="n">height</span><span class="p">(</span><span class="s">"50%"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">width</span><span class="p">(</span><span class="s">"30%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">}});</span>
+<span class="w">                    </span><span class="p">}});</span>
+
+<span class="w">                    </span><span class="n">panel</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PanelBuilder</span><span class="p">(</span><span class="s">"panel_bot_right"</span><span class="p">)</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">                        </span><span class="n">childLayoutCenter</span><span class="p">();</span>
+<span class="w">                        </span><span class="n">valignCenter</span><span class="p">();</span>
+<span class="c1">//                        backgroundColor("#88f8");</span>
+<span class="w">                        </span><span class="n">height</span><span class="p">(</span><span class="s">"70%"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">width</span><span class="p">(</span><span class="s">"100%"</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}});</span>
+<span class="w">                </span><span class="p">}});</span><span class="w"> </span><span class="c1">// panel added</span>
+<span class="w">            </span><span class="p">}});</span>
+<span class="w">        </span><span class="p">}}.</span><span class="na">build</span><span class="p">(</span><span class="n">nifty</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">nifty</span><span class="p">.</span><span class="na">gotoScreen</span><span class="p">(</span><span class="s">"hud"</span><span class="p">);</span><span class="w"> </span><span class="c1">// start the screen</span>
+
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onDisable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//Called when the state was previously enabled but is now disabled</span>
+<span class="w">        </span><span class="c1">//either because setEnabled(false) was called or the state is being</span>
+<span class="w">        </span><span class="c1">//cleaned up.</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">tpf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//TODO: implement behavior during runtime</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="nifty-java-settings">Nifty Java Settings<a class="headerlink" href="#nifty-java-settings" title="Permanent link">&para;</a></h2>
+<p>Before initializing the nifty screens, you set up properties and register media.</p>
+<table>
+<thead>
+<tr>
+<th>Nifty Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>registerSound("mysound", "Interface/abc.wav");</td>
+<td></td>
+</tr>
+<tr>
+<td>registerMusic("mymusic", "Interface/xyz.ogg");</td>
+<td></td>
+</tr>
+<tr>
+<td>registerMouseCursor("mypointer", "Interface/abc.png", 5, 4);</td>
+<td></td>
+</tr>
+<tr>
+<td>registerEffect(?);</td>
+<td>?</td>
+</tr>
+<tr>
+<td>setDebugOptionPanelColors(true);</td>
+<td>Highlight all panels, makes it easier to arrange them.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nifty</span><span class="p">.</span><span class="na">registerMouseCursor</span><span class="p">(</span><span class="s">"hand"</span><span class="p">,</span><span class="w"> </span><span class="s">"Interface/mouse-cursor-hand.png"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>Integrate the GUI into the game. Typically, you will overlay the GUI.</p>
+<ul>
+<li>
+<p><a href="../nifty_gui_overlay/">Nifty GUI Overlay</a> (recommended)</p>
+</li>
+<li>
+<p><a href="../nifty_gui_projection/">Nifty GUI Projection</a> (optional)</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["content.code.copy", "content.action.edit", "navigation.top", "navigation.tracking", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../../javascripts/versions.js"></script>
+      
+    
+  </body>
+</html>
