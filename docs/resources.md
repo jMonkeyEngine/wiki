@@ -9,6 +9,7 @@ These collections are useful when prototyping, testing a renderer or looking for
 - [ambientCG](https://ambientcg.com/) — PBR materials, HDRIs and 3D assets published under CC0.
 - [Kenney](https://kenney.nl/assets) — game asset packs, including 2D and 3D art and interface elements. Check the license supplied with each pack.
 - [OpenGameArt](https://opengameart.org/) — community-created game art and audio. Licenses vary by asset.
+- [SpriteAI.io free sprites](https://spriteai.io/free-sprite-sheets) — downloadable 2D character animation sheets with PNG sequences and timing JSON for prototyping sprite animation or HUD elements. CC BY 4.0; credit the publisher.
 
 ## Sound and music
 
