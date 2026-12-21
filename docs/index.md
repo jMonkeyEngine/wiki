@@ -4,6 +4,8 @@ jMonkeyEngine is an open-source, code-first game engine for creating 3D games an
 
 This wiki brings together guides, tutorials and reference material to help you create your game. Browse the navigation or use search to find a topic, and consult the [jMonkeyEngine Javadoc](https://javadoc.jmonkeyengine.org/) for the complete API.
 
+Meet the [jMonkeyEngine team](reference/team.md) and see who has helped shape the project over the years.
+
 ## Start building
 
 1. Use the [jMonkeyEngine Initializer](getting-started.md) to create a project, then open it in your preferred Java IDE.

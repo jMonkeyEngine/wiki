@@ -1,0 +1,48 @@
+{% extends "main.html" %}
+{% set home = base_url.rstrip("/") ~ "/" %}
+{% block htmltitle %}
+  <title>Page not found · {{ config.site_name }}</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (() => {
+      const routes = {{ config.extra.legacy_paths | tojson }};
+      const home = "{{ home }}";
+      const path = location.pathname
+        .replace(/^\/(?:docs\/(?:latest\/|\d+\.\d+(?:\.\d+)?(?:-[\w.-]+)?\/)?)?/, "")
+        .replace(/(?:\.html|\/)$/, "");
+      if (!Object.hasOwn(routes, path)) return;
+      const target = new URL(routes[path], location.origin + home).pathname;
+      if (target !== location.pathname) {
+        location.replace(target + location.search + location.hash);
+      }
+    })();
+  </script>
+{% endblock %}
+
+{% block content %}
+  <div class="missing-page">
+    <strong>404</strong>
+    <h1>Page not found</h1>
+    <p>We couldn’t find this page in the jMonkeyEngine documentation.
+      Try searching by topic or open the <a href="{{ home }}getting-started/">Getting Started guide</a>.</p>
+    <a class="md-button md-button--primary" href="{{ home }}">Documentation home</a>
+    <p id="return-notice" hidden>Returning to the documentation home page in 10 seconds.
+      <button type="button" class="md-button">Stay here</button>
+    </p>
+  </div>
+  <script>
+    (() => {
+      const home = "{{ home }}";
+      if (location.pathname === home) return;
+      const notice = document.getElementById("return-notice");
+      notice.hidden = false;
+      const timer = setTimeout(() => location.replace(home), 10000);
+      function stay() {
+        clearTimeout(timer);
+        notice.hidden = true;
+      }
+      notice.querySelector("button").addEventListener("click", stay);
+      document.addEventListener("input", stay, { once: true });
+    })();
+  </script>
+{% endblock %}

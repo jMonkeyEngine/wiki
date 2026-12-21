@@ -1,6 +1,6 @@
 # jMonkeyEngine Team
 
-## Engine Leader
+## Lead Engine Maintainer
 
 - [pspeed](https://hub.jmonkeyengine.org/u/pspeed/summary) - Paul Speed - Joined Jan 9, 2006
 
@@ -30,7 +30,7 @@
 
 ------------------------------------------------------------------------
 
-## Engine Leader \[Retired\]
+## Lead Engine Maintainer \[Retired\]
 
 - \[iwgeric\] - Joined Aug 14, 2011
 

@@ -43,6 +43,18 @@ class PublishingTest(unittest.TestCase):
         self.assertIn('/docs/3.10/guide/index.html', (self.site / 'docs/latest/guide/index.html').read_text())
         self.assertIn('/docs/3.10/index.html', (self.site / 'index.html').read_text())
 
+    def test_root_error_page_follows_default_not_preview(self):
+        (self.site / '404.html').write_text('legacy error')
+        (self.build / '404.html').write_text('3.10 error')
+        publish(self.site, self.build, {'build_version': '3.10', 'default_version': '3.10'})
+        self.assertEqual((self.site / '404.html').read_text(), '3.10 error')
+        self.assertFalse((self.site / 'docs/latest/404.html').exists())
+
+        (self.build / '404.html').write_text('preview error')
+        publish(self.site, self.build, {'build_version': '3.11', 'default_version': '3.10'})
+        self.assertEqual((self.site / '404.html').read_text(), '3.10 error')
+        self.assertEqual((self.site / 'docs/3.11/404.html').read_text(), 'preview error')
+
     def test_mkdocs_hook_uses_the_build_version(self):
         source = Path(self.temp.name) / 'source'
         (source / 'scripts').mkdir(parents=True)
